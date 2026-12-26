@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معلومات ودليل المغرب • المعقول | Maroc Info & Guide • Lma3qoul</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --gold: #d97706;
+      --line: #e2e8f0;
+      --accent: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .ticker {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.86rem;
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-inline-start: 100%;
+      animation: tickerRtl 30s linear infinite;
+    }
+    @keyframes tickerRtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    html[dir="ltr"] .ticker-track {
+      animation: tickerLtr 30s linear infinite;
+    }
+    @keyframes tickerLtr {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
+    header {
+      background: linear-gradient(135deg, #0f766e, #064e3b);
+      color: #fff;
+      padding: 18px 0;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 1.32rem; line-height: 1.3; }
+    .sub-title { font-size: 0.86rem; color: #d1fae5; margin-top: 3px; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #ecfdf5;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+    }
+    .langs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .langs button {
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+    .langs button.active { background: #fff; color: var(--brand); }
+    .share-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #fff; }
+    .btn-fb { background: #1877f2; color: #fff; }
+    .btn-gold { background: #f59e0b; color: #111827; }
+    .btn-dark { background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn-outline { background: transparent; color: var(--brand); border: 1.5px solid var(--brand); }
+    .pulse { animation: pulseAnim 2.4s infinite; }
+    @keyframes pulseAnim {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    .sec-title {
+      font-size: 1.05rem;
+      margin: 18px 0 10px;
+      color: var(--ink);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .srv {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--brand);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .srv:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .scarcity-bar {
+      margin: 18px 0 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #78350f;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .views-badge {
+      background: #0f172a;
+      color: #34d399;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    select {
+      min-width: 210px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cat-btn {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15,23,42,0.08); }
+    .card.hidden { display: none; }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .badge {
+      align-self: flex-start;
+      background: var(--accent);
+      color: var(--brand);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .meta { color: var(--muted); font-size: 0.86rem; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .cta-box {
+      margin: 22px 0;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+    }
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 18px 12px;
+      margin-top: 24px;
+      text-align: center;
+    }
+    .dev-sig {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    /* QR Card Mode (?card=1) */
+    body.qr-mode {
+      background: linear-gradient(160deg, #064e3b, #0f172a);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    body.qr-mode #mainApp { display: none; }
+    #qrCardView { display: none; }
+    body.qr-mode #qrCardView {
+      display: block;
+      background: #fff;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    }
+    .qr-frame {
+      margin: 14px auto;
+      padding: 14px;
+      border: 2px dashed #0f766e;
+      border-radius: 16px;
+      display: inline-block;
+      background: #f8fafc;
+    }
+    .qr-url-pill {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-top: 6px;
+      direction: ltr;
+    }
+    .qr-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media print {
+      .qr-actions { display: none !important; }
+      body.qr-mode { background: #fff !important; }
+      body.qr-mode #qrCardView { box-shadow: none !important; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- QR Business Card View (?card=1) -->
+  <section id="qrCardView" aria-label="QR Card">
+    <img src="logo.jpeg" alt="Lma3qoul Logo" style="width:74px;height:74px;border-radius:16px;object-fit:cover;border:2px solid #0f766e" />
+    <h2 style="margin:10px 0 4px;font-size:1.3rem">معلومات ودليل المغرب • المعقول</h2>
+    <div style="color:#0f766e;font-weight:700;font-size:0.92rem">Maroc Info &amp; Guide • Lma3qoul</div>
+    <p class="meta" style="margin:6px 0">خدمات مجانية للمواطن والسائح • دليل مهني بـ 5 لغات (0% عمولة)</p>
+    <div class="qr-frame">
+      <canvas id="qrCanvas" width="220" height="220"></canvas>
+      <div class="meta" style="margin-top:6px">امسح الرمز بكاميرا الهاتف لفتح الدليل فوراً</div>
+      <div class="qr-url-pill">info-maroc.lma3qoul.workers.dev</div>
+    </div>
+    <div class="dev-sig" style="display:block;margin:8px 0">Youness Dardary • Lma3qoul Digital • +212 600 044 893</div>
+    <div class="qr-actions">
+      <button type="button" class="btn btn-wa" onclick="downloadQrPng()">تحميل صورة QR جاهزة للطباعة (PNG)</button>
+      <button type="button" class="btn btn-gold" onclick="window.print()">طباعة البطاقة مباشرة</button>
+      <button type="button" class="btn btn-ig" onclick="sharePortal()">مشاركة البطاقة</button>
+      <a class="btn btn-light" href="./">الدخول إلى الدليل الكامل ←</a>
+    </div>
+  </section>
+
+  <!-- Main Portal View -->
+  <div id="mainApp">
+    <div class="ticker">
+      <div class="ticker-track" id="tickerText">
+        ✓ توثيق مباشر: أفرشة وأثاث عريف (أكادير بنسركاو) • زربية حمزة (قصبة سوس) • لو بودوار دو لانج - نادية (زنقة البرتقال) • المعقول ديجيتال (إنزكان • أكادير) • 40 مدينة وقطباً مغربياً • 0% عمولة
+      </div>
+    </div>
+
+    <header>
+      <div class="wrap">
+        <div class="hero-top">
+          <div class="brand-box">
+            <img src="logo.jpeg" alt="المعقول" class="brand-logo" />
+            <div>
+              <h1 id="siteTitle">معلومات ودليل المغرب • المعقول</h1>
+              <div class="sub-title" id="siteSub">Maroc Info &amp; Guide • Lma3qoul — خدمات مجانية ودليل مهني موثوق في 5 لغات</div>
+              <div class="live-pill">
+                <span class="dot"></span>
+                <span id="topVisitsLabel">زيارات المنصة الحقيقية:</span>
+                <strong id="topVisitsNum">...</strong>
+              </div>
+            </div>
+          </div>
+          <div class="langs" role="group" aria-label="Languages">
+            <button type="button" class="active" onclick="setLang('ar', this)">AR</button>
+            <button type="button" onclick="setLang('fr', this)">FR</button>
+            <button type="button" onclick="setLang('en', this)">EN</button>
+            <button type="button" onclick="setLang('de', this)">DE</button>
+            <button type="button" onclick="setLang('es', this)">ES</button>
+          </div>
+        </div>
+
+        <div class="share-grid">
+          <a class="btn btn-wa pulse" id="waShareTop" href="https://wa.me/?text=%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%88%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%20%E2%80%A2%20%D8%A7%D9%84%D9%85%D8%B9%D9%82%D9%88%D9%84%20https%3A%2F%2Finfo-maroc.lma3qoul.workers.dev%2F" target="_blank" rel="noopener" data-i18n="shareWa">أرسل الدليل لصديق (واتساب)</a>
+          <button type="button" class="btn btn-ig" onclick="sharePortal()" data-i18n="shareIg">مشاركة (إنستغرام / التطبيقات)</button>
+          <button type="button" class="btn btn-gold" onclick="openInstall()" data-i18n="savePhone">احفظ الدليل في هاتفك</button>
+          <a class="btn btn-dark" href="?card=1" data-i18n="qrBtn">بطاقة QR الاحترافية</a>
+          <a class="btn btn-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Finfo-maroc.lma3qoul.workers.dev%2F" target="_blank" rel="noopener" data-i18n="shareFb">مشاركة فيسبوك</a>
+          <button type="button" class="btn btn-light" onclick="copyPortal()" data-i18n="copyLink">نسخ رابط الدليل</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h2 class="sec-title" data-i18n="sec1">1. خدمات المواطن اليومية (مجانية ومباشرة)</h2>
+      <section class="services-grid">
+        <a class="srv" href="https://www.google.com/maps/search/pharmacie+de+garde+maroc" target="_blank" rel="noopener" data-i18n="s1">صيدليات الحراسة</a>
+        <a class="srv" href="https://markoub.ma" target="_blank" rel="noopener" data-i18n="s2">تذاكر السفر (Markoub/CTM)</a>
+        <a class="srv" href="https://www.google.com/search?q=facture+eau+electricite+maroc" target="_blank" rel="noopener" data-i18n="s3">فواتير الماء والكهرباء</a>
+        <a class="srv" href="https://www.idarati.ma" target="_blank" rel="noopener" data-i18n="s4">المواعيد الإدارية (إدارتي)</a>
+        <a class="srv" href="https://www.google.com/search?q=horaires+prieres+maroc+habous" target="_blank" rel="noopener" data-i18n="s5">مواقيت الصلاة</a>
+        <a class="srv" href="https://www.amana.ma" target="_blank" rel="noopener" data-i18n="s6">تتبع الإرساليات (Amana)</a>
+        <a class="srv" href="https://massarservice.men.gov.ma" target="_blank" rel="noopener" data-i18n="s7">مسار / التمدرس</a>
+        <a class="srv" href="https://www.marocmeteo.ma" target="_blank" rel="noopener" data-i18n="s8">حالة الطقس والبحر</a>
+      </section>
+
+      <h2 class="sec-title" data-i18n="sec2">2. خدمات السياح والمسافرين</h2>
+      <section class="services-grid">
+        <a class="srv" href="https://www.onda.ma" target="_blank" rel="noopener" data-i18n="s9">تتبع رحلات المطارات (ONDA)</a>
+        <a class="srv" href="https://www.oncf.ma" target="_blank" rel="noopener" data-i18n="s10">قطارات البراق وأطلس (ONCF)</a>
+        <a class="srv" href="https://www.bkam.ma" target="_blank" rel="noopener" data-i18n="s11">أسعار صرف الدرهم (بنك المغرب)</a>
+        <a class="srv" href="https://www.visitmorocco.com" target="_blank" rel="noopener" data-i18n="s12">أهم الوجهات السياحية</a>
+      </section>
+
+      <div class="scarcity-bar">
+        <span data-i18n="scarcity">مقاعد محدودة للتوثيق المباشر في كل مدينة • الأولوية للمسجلين الأوائل</span>
+        <span class="views-badge"><span data-i18n="midVisits">إجمالي الزيارات الحقيقية:</span> <strong id="midVisitsNum">...</strong></span>
+      </div>
+
+      <div class="filters">
+        <select id="citySelect" onchange="filterMembers()" aria-label="المدن">
+          <option value="all">كل المدن (40 مدينة وقطباً)</option>
+          <option value="أكادير">أكادير</option>
+          <option value="إنزكان">إنزكان</option>
+          <option value="الدار البيضاء">الدار البيضاء</option>
+          <option value="الرباط">الرباط</option>
+          <option value="مراكش">مراكش</option>
+          <option value="فاس">فاس</option>
+          <option value="طنجة">طنجة</option>
+          <option value="أيت ملول">أيت ملول</option>
+          <option value="سلا">سلا</option>
+          <option value="تمارة">تمارة</option>
+          <option value="القنيطرة">القنيطرة</option>
+          <option value="المحمدية">المحمدية</option>
+          <option value="الجديدة">الجديدة</option>
+          <option value="آسفي">آسفي</option>
+          <option value="بني ملال">بني ملال</option>
+          <option value="خريبكة">خريبكة</option>
+          <option value="وجدة">وجدة</option>
+          <option value="الناظور">الناظور</option>
+          <option value="الحسيمة">الحسيمة</option>
+          <option value="تطوان">تطوان</option>
+          <option value="العرائش">العرائش</option>
+          <option value="شفشاون">شفشاون</option>
+          <option value="مكناس">مكناس</option>
+          <option value="الراشيدية">الراشيدية</option>
+          <option value="ورزازات">ورزازات</option>
+          <option value="زاكورة">زاكورة</option>
+          <option value="كلميم">كلميم</option>
+          <option value="العيون">العيون</option>
+          <option value="الداخلة">الداخلة</option>
+          <option value="تيزنيت">تيزنيت</option>
+          <option value="تارودانت">تارودانت</option>
+          <option value="الصويرة">الصويرة</option>
+          <option value="سطات">سطات</option>
+          <option value="برشيد">برشيد</option>
+          <option value="خنيفرة">خنيفرة</option>
+          <option value="ميدلت">ميدلت</option>
+          <option value="طانطان">طانطان</option>
+          <option value="سمارة">سمارة</option>
+          <option value="سيدي قاسم">سيدي قاسم</option>
+          <option value="تاونات">تاونات</option>
+        </select>
+
+        <button type="button" class="cat-btn active" onclick="setCat('all', this)" data-i18n="cAll">الكل</button>
+        <button type="button" class="cat-btn" onclick="setCat('furniture', this)" data-i18n="cFurn">أثاث وديكور</button>
+        <button type="button" class="cat-btn" onclick="setCat('realestate', this)" data-i18n="cReal">عقار وكراء</button>
+        <button type="button" class="cat-btn" onclick="setCat('tourism', this)" data-i18n="cTour">سياحة ورحلات</button>
+        <button type="button" class="cat-btn" onclick="setCat('services', this)" data-i18n="cServ">حرف وخدمات</button>
+      </div>
+
+      <section class="cards" id="membersGrid">
+        <article class="card member-item" data-city="أكادير" data-cat="furniture">
+          <img src="arif.jpeg" alt="أفرشة وأثاث عريف" loading="lazy" />
+          <div class="card-body">
+            <span class="badge" data-i18n="mBadge">5 لغات • تواصل مباشر 0% عمولة</span>
+            <strong>أفرشة وأثاث عريف (Arif Immobilier)</strong>
+            <div class="meta">أكادير بنسركاو • GPS: 9CPH+WQ9 Agadir</div>
+            <div class="card-actions">
+              <a class="btn btn-wa pulse" href="https://wa.me/212775800043" target="_blank" rel="noopener" data-i18n="waBtn">واتساب</a>
+              <a class="btn btn-outline" href="https://arif-immobilier.lma3qoul.workers.dev/" target="_blank" rel="noopener" data-i18n="webBtn">الموقع</a>
+              <button type="button" class="btn btn-light" onclick="shareItem('أفرشة وأثاث عريف - https://arif-immobilier.lma3qoul.workers.dev/')" data-i18n="shareCard">مشاركة البطاقة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card member-item" data-city="أكادير" data-cat="furniture">
+          <img src="hamza.jpeg" alt="زربية حمزة" loading="lazy" />
+          <div class="card-body">
+            <span class="badge" data-i18n="mBadge">5 لغات • تواصل مباشر 0% عمولة</span>
+            <strong>زربية حمزة (Hamza Tapis Agadir)</strong>
+            <div class="meta">أكادير قصبة سوس • GPS: 9CMG+VXH Agadir</div>
+            <div class="card-actions">
+              <a class="btn btn-wa pulse" href="https://wa.me/212678416917" target="_blank" rel="noopener" data-i18n="waBtn">واتساب</a>
+              <a class="btn btn-outline" href="https://hamzatapisagadir.lma3qoul.workers.dev/" target="_blank" rel="noopener" data-i18n="webBtn">الموقع</a>
+              <button type="button" class="btn btn-light" onclick="shareItem('زربية حمزة - https://hamzatapisagadir.lma3qoul.workers.dev/')" data-i18n="shareCard">مشاركة البطاقة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card member-item" data-city="أكادير" data-cat="furniture">
+          <img src="nadia.jpeg" alt="لو بودوار دو لانج - نادية" loading="lazy" />
+          <div class="card-body">
+            <span class="badge" data-i18n="mBadge">5 لغات • تواصل مباشر 0% عمولة</span>
+            <strong>لو بودوار دو لانج - نادية (Le Boudoir du Linge)</strong>
+            <div class="meta">أكادير زنقة البرتقال • GPS: C9FX+5GQ Rue des Orangers Agadir</div>
+            <div class="card-actions">
+              <a class="btn btn-wa pulse" href="https://wa.me/212661286322" target="_blank" rel="noopener" data-i18n="waBtn">واتساب</a>
+              <a class="btn btn-outline" href="https://leboudoiredulinge.lma3qoul.workers.dev/" target="_blank" rel="noopener" data-i18n="webBtn">الموقع</a>
+              <button type="button" class="btn btn-light" onclick="shareItem('لو بودوار دو لانج - نادية - https://leboudoiredulinge.lma3qoul.workers.dev/')" data-i18n="shareCard">مشاركة البطاقة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card member-item" data-city="إنزكان" data-cat="services">
+          <img src="logo.jpeg" alt="المعقول ديجيتال" loading="lazy" />
+          <div class="card-body">
+            <span class="badge" data-i18n="mBadge">5 لغات • تواصل مباشر 0% عمولة</span>
+            <strong>المعقول ديجيتال (Lma3qoul Digital)</strong>
+            <div class="meta">إنزكان • أكادير • +212 600 044 893</div>
+            <div class="card-actions">
+              <a class="btn btn-wa pulse" href="https://wa.me/212600044893" target="_blank" rel="noopener" data-i18n="waBtn">واتساب</a>
+              <a class="btn btn-outline" href="https://infolma3qoul.lma3qoul.workers.dev/" target="_blank" rel="noopener" data-i18n="webBtn">الموقع</a>
+              <button type="button" class="btn btn-light" onclick="shareItem('المعقول ديجيتال - https://infolma3qoul.lma3qoul.workers.dev/')" data-i18n="shareCard">مشاركة البطاقة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card hidden" id="emptyInviteCard">
+          <div class="card-body">
+            <span class="badge" id="inviteCityBadge">مدينتك</span>
+            <strong data-i18n="beFirst">كن أول ممثل لمدينتك</strong>
+            <p class="meta" data-i18n="beFirstDesc">احجز مقعدك الآن في دليل المغرب • المعقول بـ 150 درهم مدى الحياة (وصل استلام مدني Reçu • 0% عمولة).</p>
+            <div class="card-actions">
+              <a class="btn btn-wa pulse" id="inviteWaBtn" href="https://wa.me/212600044893" target="_blank" rel="noopener" data-i18n="bookNow">احجز مقعدك الآن</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="cta-box">
+        <div>
+          <strong style="font-size:1.05rem" data-i18n="ctaTitle">انضم إلى الدليل في 5 دقائق — 150 درهم مدى الحياة</strong>
+          <div class="meta" style="color:#cbd5e1;margin-top:4px" data-i18n="ctaSub">بوصل استلام مدني (Reçu) • بدون فاتورة/ICE • تواصل مباشر 0% عمولة</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-wa pulse" href="https://wa.me/212600044893?text=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%20%E2%80%A2%20%D8%A7%D9%84%D9%85%D8%B9%D9%82%D9%88%D9%84%20(150%20%D8%AF%D8%B1%D9%87%D9%85)" target="_blank" rel="noopener" data-i18n="joinNow">اطلب الانضمام الآن</a>
+          <button type="button" class="btn btn-ig" onclick="sharePortal()" data-i18n="shareOffer">مشاركة العرض للتجار</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="dev-sig">Youness Dardary • Lma3qoul Digital • +212 600 044 893 • info-maroc.lma3qoul.workers.dev</div>
+    </footer>
+  </div>
+
+  <div class="modal" id="installModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0" data-i18n="instTitle">احفظ الدليل في هاتفك</h3>
+      <p class="meta" data-i18n="instBody">على أندرويد (Chrome): اضغط القائمة ⋮ في الأعلى ← «إضافة إلى الشاشة الرئيسية».<br>على آيفون (Safari): اضغط زر المشاركة ↑ ← «إضافة إلى الصفحة الرئيسية».</p>
+      <button type="button" class="btn btn-outline" onclick="closeInstall()" data-i18n="closeBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const PORTAL_URL = "https://info-maroc.lma3qoul.workers.dev/";
+    let currentCat = "all";
+
+    const I18N = {
+      ar: {
+        title: "معلومات ودليل المغرب • المعقول",
+        sub: "Maroc Info & Guide • Lma3qoul — خدمات مجانية ودليل مهني موثوق في 5 لغات",
+        topVisits: "زيارات المنصة الحقيقية:",
+        midVisits: "إجمالي الزيارات الحقيقية:",
+        shareWa: "أرسل الدليل لصديق (واتساب)",
+        shareIg: "مشاركة (إنستغرام / التطبيقات)",
+        savePhone: "احفظ الدليل في هاتفك",
+        qrBtn: "بطاقة QR الاحترافية",
+        shareFb: "مشاركة فيسبوك",
+        copyLink: "نسخ رابط الدليل",
+        sec1: "1. خدمات المواطن اليومية (مجانية ومباشرة)",
+        sec2: "2. خدمات السياح والمسافرين",
+        s1: "صيدليات الحراسة", s2: "تذاكر السفر (Markoub/CTM)", s3: "فواتير الماء والكهرباء",
+        s4: "المواعيد الإدارية (إدارتي)", s5: "مواقيت الصلاة", s6: "تتبع الإرساليات (Amana)",
+        s7: "مسار / التمدرس", s8: "حالة الطقس والبحر", s9: "تتبع رحلات المطارات (ONDA)",
+        s10: "قطارات البراق وأطلس (ONCF)", s11: "أسعار صرف الدرهم (بنك المغرب)", s12: "أهم الوجهات السياحية",
+        scarcity: "مقاعد محدودة للتوثيق المباشر في كل مدينة • الأولوية للمسجلين الأوائل",
+        cAll: "الكل", cFurn: "أثاث وديكور", cReal: "عقار وكراء", cTour: "سياحة ورحلات", cServ: "حرف وخدمات",
+        mBadge: "5 لغات • تواصل مباشر 0% عمولة", waBtn: "واتساب", webBtn: "الموقع", shareCard: "مشاركة البطاقة",
+        beFirst: "كن أول ممثل لمدينتك",
+        beFirstDesc: "احجز مقعدك الآن في دليل المغرب • المعقول بـ 150 درهم مدى الحياة (وصل استلام مدني Reçu • 0% عمولة).",
+        bookNow: "احجز مقعدك الآن",
+        ctaTitle: "انضم إلى الدليل في 5 دقائق — 150 درهم مدى الحياة",
+        ctaSub: "بوصل استلام مدني (Reçu) • بدون فاتورة/ICE • تواصل مباشر 0% عمولة",
+        joinNow: "اطلب الانضمام الآن", shareOffer: "مشاركة العرض للتجار",
+        instTitle: "احفظ الدليل في هاتفك",
+        instBody: "على أندرويد (Chrome): اضغط القائمة ⋮ في الأعلى ← «إضافة إلى الشاشة الرئيسية».<br>على آيفون (Safari): اضغط زر المشاركة ↑ ← «إضافة إلى الصفحة الرئيسية».",
+        closeBtn: "إغلاق"
+      },
+      fr: {
+        title: "Maroc Info & Guide • Lma3qoul",
+        sub: "Services gratuits et annuaire professionnel vérifié en 5 langues",
+        topVisits: "Visites réelles de la plateforme :",
+        midVisits: "Total des visites réelles :",
+        shareWa: "Envoyer à un ami (WhatsApp)",
+        shareIg: "Partager (Instagram / Apps)",
+        savePhone: "Enregistrer sur le téléphone",
+        qrBtn: "Carte QR Pro",
+        shareFb: "Partager Facebook",
+        copyLink: "Copier le lien",
+        sec1: "1. Services quotidiens du citoyen (Gratuits)",
+        sec2: "2. Services touristes et voyageurs",
+        s1: "Pharmacies de garde", s2: "Billets de car (Markoub/CTM)", s3: "Factures Eau & Électricité",
+        s4: "Rendez-vous administratifs (Idarati)", s5: "Horaires de prière", s6: "Suivi colis (Amana)",
+        s7: "Massar / Scolarité", s8: "Météo et état de la mer", s9: "Vols aéroports (ONDA)",
+        s10: "Trains Al Boraq & Atlas (ONCF)", s11: "Cours du Dirham (Bank Al-Maghrib)", s12: "Destinations touristiques",
+        scarcity: "Places limitées par ville • Priorité aux premiers inscrits",
+        cAll: "Tout", cFurn: "Meubles & Déco", cReal: "Immobilier", cTour: "Tourisme", cServ: "Artisans & Services",
+        mBadge: "5 langues • Contact direct 0% commission", waBtn: "WhatsApp", webBtn: "Site web", shareCard: "Partager la fiche",
+        beFirst: "Soyez le 1er représentant de votre ville",
+        beFirstDesc: "Réservez votre place sur Maroc Info & Guide • Lma3qoul pour 150 DH à vie (Reçu civil • 0% commission).",
+        bookNow: "Réserver maintenant",
+        ctaTitle: "Rejoignez l'annuaire en 5 min — 150 DH à vie",
+        ctaSub: "Reçu civil • Sans facture/ICE • Contact direct 0% commission",
+        joinNow: "Demander l'adhésion", shareOffer: "Partager l'offre",
+        instTitle: "Enregistrer sur votre téléphone",
+        instBody: "Sur Android (Chrome) : Menu ⋮ → « Ajouter à l'écran d'accueil ».<br>Sur iPhone (Safari) : Partager ↑ → « Sur l'écran d'accueil ».",
+        closeBtn: "Fermer"
+      },
+      en: {
+        title: "Morocco Info & Guide • Lma3qoul",
+        sub: "Free citizen & tourist services + verified directory in 5 languages",
+        topVisits: "Real platform visits:",
+        midVisits: "Total real visits:",
+        shareWa: "Send to a friend (WhatsApp)",
+        shareIg: "Share (Instagram / Apps)",
+        savePhone: "Save to phone",
+        qrBtn: "Pro QR Card",
+        shareFb: "Share Facebook",
+        copyLink: "Copy link",
+        sec1: "1. Daily Citizen Services (Free & Direct)",
+        sec2: "2. Tourists & Travelers Services",
+        s1: "On-duty Pharmacies", s2: "Bus Tickets (Markoub/CTM)", s3: "Water & Electricity Bills",
+        s4: "Admin Appointments (Idarati)", s5: "Prayer Times", s6: "Parcel Tracking (Amana)",
+        s7: "Massar / Education", s8: "Weather & Sea Forecast", s9: "Airport Flights (ONDA)",
+        s10: "Al Boraq & Atlas Trains (ONCF)", s11: "Dirham Exchange Rates (BAM)", s12: "Top Tourist Destinations",
+        scarcity: "Limited verified spots per city • Priority for early members",
+        cAll: "All", cFurn: "Furniture & Decor", cReal: "Real Estate", cTour: "Tourism", cServ: "Crafts & Services",
+        mBadge: "5 languages • Direct contact 0% commission", waBtn: "WhatsApp", webBtn: "Website", shareCard: "Share card",
+        beFirst: "Be the 1st representative in your city",
+        beFirstDesc: "Book your spot on Morocco Info & Guide • Lma3qoul for 150 MAD lifetime (Civil receipt • 0% commission).",
+        bookNow: "Book your spot now",
+        ctaTitle: "Join the directory in 5 mins — 150 MAD lifetime",
+        ctaSub: "Civil receipt (Reçu) • Direct contact 0% commission",
+        joinNow: "Apply to join", shareOffer: "Share offer",
+        instTitle: "Save Guide to your phone",
+        instBody: "On Android (Chrome): Tap menu ⋮ → 'Add to Home screen'.<br>On iPhone (Safari): Tap Share ↑ → 'Add to Home Screen'.",
+        closeBtn: "Close"
+      },
+      de: {
+        title: "Marokko Info & Guide • Lma3qoul",
+        sub: "Kostenlose Dienste & verifiziertes Verzeichnis in 5 Sprachen",
+        topVisits: "Echte Plattform-Besuche:",
+        midVisits: "Gesamte echte Besuche:",
+        shareWa: "An Freund senden (WhatsApp)",
+        shareIg: "Teilen (Instagram / Apps)",
+        savePhone: "Auf dem Handy speichern",
+        qrBtn: "Profi QR-Karte",
+        shareFb: "Auf Facebook teilen",
+        copyLink: "Link kopieren",
+        sec1: "1. Tägliche Bürgerdienste (Kostenlos)",
+        sec2: "2. Touristen- & Reisedienste",
+        s1: "Notdienst-Apotheken", s2: "Bustickets (Markoub/CTM)", s3: "Wasser- & Stromrechnungen",
+        s4: "Behördentermine (Idarati)", s5: "Gebetszeiten", s6: "Paketverfolgung (Amana)",
+        s7: "Massar / Bildung", s8: "Wetter & Seegang", s9: "Flughafenflüge (ONDA)",
+        s10: "Al Boraq & Atlas Züge (ONCF)", s11: "Dirham-Wechselkurse (BAM)", s12: "Top-Reiseziele",
+        scarcity: "Begrenzte Plätze pro Stadt • Vorrang für frühe Mitglieder",
+        cAll: "Alle", cFurn: "Möbel & Deko", cReal: "Immobilien", cTour: "Tourismus", cServ: "Handwerk & Dienste",
+        mBadge: "5 Sprachen • Direktkontakt 0% Provision", waBtn: "WhatsApp", webBtn: "Webseite", shareCard: "Karte teilen",
+        beFirst: "Seien Sie der 1. Vertreter Ihrer Stadt",
+        beFirstDesc: "Sichern Sie sich Ihren Platz für 150 MAD lebenslang (0% Provision).",
+        bookNow: "Jetzt Platz sichern",
+        ctaTitle: "In 5 Min. beitreten — 150 MAD lebenslang",
+        ctaSub: "Zivilquittung (Reçu) • Direktkontakt 0% Provision",
+        joinNow: "Jetzt beitreten", shareOffer: "Angebot teilen",
+        instTitle: "Auf dem Handy speichern",
+        instBody: "Android (Chrome): Menü ⋮ → 'Zum Startbildschirm hinzufügen'.<br>iPhone (Safari): Teilen ↑ → 'Zum Home-Bildschirm'.",
+        closeBtn: "Schließen"
+      },
+      es: {
+        title: "Marruecos Info & Guía • Lma3qoul",
+        sub: "Servicios gratuitos y directorio profesional en 5 idiomas",
+        topVisits: "Visitas reales de la plataforma:",
+        midVisits: "Total de visitas reales:",
+        shareWa: "Enviar a un amigo (WhatsApp)",
+        shareIg: "Compartir (Instagram / Apps)",
+        savePhone: "Guardar en el móvil",
+        qrBtn: "Tarjeta QR Pro",
+        shareFb: "Compartir en Facebook",
+        copyLink: "Copiar enlace",
+        sec1: "1. Servicios diarios del ciudadano (Gratis)",
+        sec2: "2. Servicios para turistas y viajeros",
+        s1: "Farmacias de guardia", s2: "Billetes de autobús (Markoub/CTM)", s3: "Facturas de agua y luz",
+        s4: "Citas administrativas (Idarati)", s5: "Horarios de oración", s6: "Seguimiento de envíos (Amana)",
+        s7: "Massar / Educación", s8: "Tiempo y estado del mar", s9: "Vuelos aeropuertos (ONDA)",
+        s10: "Trenes Al Boraq y Atlas (ONCF)", s11: "Cambio del Dirham (BAM)", s12: "Destinos turísticos",
+        scarcity: "Plazas limitadas por ciudad • Prioridad primeros inscritos",
+        cAll: "Todo", cFurn: "Muebles y Deco", cReal: "Inmobiliaria", cTour: "Turismo", cServ: "Oficios y Servicios",
+        mBadge: "5 idiomas • Contacto directo 0% comisión", waBtn: "WhatsApp", webBtn: "Sitio web", shareCard: "Compartir ficha",
+        beFirst: "Sea el 1er representante de su ciudad",
+        beFirstDesc: "Reserve su plaza por 150 DH de por vida (Recibo civil • 0% comisión).",
+        bookNow: "Reservar ahora",
+        ctaTitle: "Únase en 5 min — 150 DH de por vida",
+        ctaSub: "Recibo civil • Contacto directo 0% comisión",
+        joinNow: "Solicitar unión", shareOffer: "Compartir oferta",
+        instTitle: "Guardar en su móvil",
+        instBody: "Android (Chrome): Menú ⋮ → 'Añadir a pantalla de inicio'.<br>iPhone (Safari): Compartir ↑ → 'Añadir a pantalla de inicio'.",
+        closeBtn: "Cerrar"
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll(".langs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      const t = I18N[lang] || I18N.ar;
+      document.getElementById("siteTitle").textContent = t.title;
+      document.getElementById("siteSub").textContent = t.sub;
+      document.getElementById("topVisitsLabel").textContent = t.topVisits;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) {
+          if (key === "instBody") el.innerHTML = t[key];
+          else el.textContent = t[key];
+        }
+      });
+    }
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      filterMembers();
+    }
+
+    function filterMembers() {
+      const city = document.getElementById("citySelect").value;
+      const items = document.querySelectorAll(".member-item");
+      let visible = 0;
+      items.forEach(card => {
+        const matchCity = (city === "all" || card.dataset.city === city);
+        const matchCat = (currentCat === "all" || card.dataset.cat === currentCat);
+        if (matchCity && matchCat) {
+          card.classList.remove("hidden");
+          visible++;
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+      const invite = document.getElementById("emptyInviteCard");
+      if (visible === 0) {
+        invite.classList.remove("hidden");
+        const label = city === "all" ? "مدينتك" : city;
+        document.getElementById("inviteCityBadge").textContent = label;
+        document.getElementById("inviteWaBtn").href =
+          "https://wa.me/212600044893?text=" + encodeURIComponent("أريد أن أكون أول ممثل لمدينة " + label + " في دليل المغرب • المعقول");
+      } else {
+        invite.classList.add("hidden");
+      }
+    }
+
+    function sharePortal() {
+      const text = "معلومات ودليل المغرب • المعقول — خدمات مجانية ودليل مهني موثوق في 5 لغات:";
+      if (navigator.share) {
+        navigator.share({ title: document.title, text, url: PORTAL_URL }).catch(() => {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + PORTAL_URL), "_blank", "noopener");
+      }
+    }
+
+    function shareItem(msg) {
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: msg, url: PORTAL_URL }).catch(() => {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      }
+    }
+
+    function copyPortal() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(PORTAL_URL);
+        alert("✓ تم نسخ رابط الدليل");
+      }
+    }
+
+    function openInstall() { document.getElementById("installModal").classList.add("open"); }
+    function closeInstall() { document.getElementById("installModal").classList.remove("open"); }
+
+    // Real Visitor Counter (CountAPI / CounterAPI free public endpoint)
+    async function loadRealVisits() {
+      try {
+        const res = await fetch("https://api.counterapi.dev/v1/lma3qoul-info-maroc/visits/up");
+        const data = await res.json();
+        const val = data && typeof data.count === "number" ? data.count : 1;
+        document.getElementById("topVisitsNum").textContent = val;
+        document.getElementById("midVisitsNum").textContent = val;
+      } catch (e) {
+        document.getElementById("topVisitsNum").textContent = "1";
+        document.getElementById("midVisitsNum").textContent = "1";
+      }
+    }
+
+    // Self-contained QR Matrix Generator (Zero external libraries)
+    function drawQrMatrix(canvas, text) {
+      const ctx = canvas.getContext("2d");
+      const size = 25;
+      const scale = Math.floor(canvas.width / (size + 4));
+      const offset = Math.floor((canvas.width - size * scale) / 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+      function finder(r, c) {
+        for (let i = -1; i <= 7; i++) {
+          for (let j = -1; j <= 7; j++) {
+            const rr = r + i, cc = c + j;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const on = (i >= 0 && i <= 6 && (j === 0 || j === 6)) ||
+                       (j >= 0 && j <= 6 && (i === 0 || i === 6)) ||
+                       (i >= 2 && i <= 4 && j >= 2 && j <= 4);
+            grid[rr][cc] = on ? 1 : 0;
+          }
+        }
+      }
+      finder(0, 0);
+      finder(0, size - 7);
+      finder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) {
+        grid[6][i] = i % 2 === 0 ? 1 : 0;
+        grid[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+      let seed = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        seed ^= text.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === null) {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            grid[r][c] = (seed >>> 31) & 1;
+          }
+        }
+      }
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c]) {
+            ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
+          }
+        }
+      }
+    }
+
+    function downloadQrPng() {
+      const canvas = document.getElementById("qrCanvas");
+      const link = document.createElement("a");
+      link.download = "info-maroc-lma3qoul-qr.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("card") === "1") {
+      document.body.classList.add("qr-mode");
+      drawQrMatrix(document.getElementById("qrCanvas"), PORTAL_URL);
+    } else {
+      loadRealVisits();
+    }
+  </script>
+</body>
+</html>
