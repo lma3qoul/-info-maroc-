@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>مولّد الوثائق والفواتير الجاهزة (PDF) | معلومات ودليل المغرب • المعقول</title>
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-dark: #064e3b;
+      --primary-light: #ecfdf5;
+      --accent: #d97706;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 14px 16px; text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.2rem; }
+    header p { margin: 0; font-size: 0.84rem; opacity: 0.92; }
+    .top-nav {
+      display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+    }
+    .top-nav a {
+      background: rgba(255,255,255,0.16); color: #fff; text-decoration: none;
+      padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
+    }
+    .container { max-width: 980px; margin: 14px auto; padding: 0 12px; }
+    .trust-banner {
+      background: var(--primary-light); border: 1px solid #a7f3d0; color: var(--primary-dark);
+      padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .trust-banner a { color: var(--primary); font-weight: 700; text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 840px) { .grid { grid-template-columns: 1.05fr 1fr; align-items: start; } }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 15px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #e5e7eb;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 1.02rem; color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-light); padding-bottom: 6px;
+    }
+    .form-group { margin-bottom: 11px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
+    input, select, textarea {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.92rem; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(6,95,70,0.12);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .row-2 { grid-template-columns: 1fr; } }
+    .items-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    .item-row { display: grid; grid-template-columns: 2fr 0.7fr 1fr auto; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 8px; border: none; font-size: 0.9rem;
+      font-weight: 700; cursor: pointer; text-decoration: none; transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; flex: 1; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; flex: 1; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 6px 9px; font-size: 0.8rem; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    /* لوحة التوقيع اليدوي المتجاوبة 100% */
+    .sig-wrapper {
+      width: 100%; border: 2px dashed #059669; border-radius: 10px;
+      background: #f8fafc; padding: 6px; position: relative;
+    }
+    canvas#sigCanvas {
+      width: 100%; height: 135px; display: block; background: #ffffff;
+      border-radius: 6px; touch-action: none; cursor: crosshair;
+    }
+    .sig-hint {
+      font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 4px;
+    }
+    .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* ورقة المعاينة A4 */
+    .paper-wrap { overflow-x: auto; }
+    .paper {
+      position: relative; background: #fff; border: 1px solid #d1d5db;
+      border-radius: 6px; padding: 24px 20px 42px; min-height: 540px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08); overflow: hidden;
+      color: #111827; font-size: 0.92rem;
+    }
+    .paper.ltr { direction: ltr; text-align: left; }
+    .paper.rtl { direction: rtl; text-align: right; }
+
+    /* العلامة المائية في منتصف خلفية الورقة */
+    .watermark {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: clamp(11px, 2.8vw, 15px); font-weight: 700; color: rgba(6, 95, 70, 0.08);
+      text-align: center; pointer-events: none; user-select: none;
+      width: 92%; line-height: 1.55; z-index: 0;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .paper-content { position: relative; z-index: 1; }
+    .paper-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 2px solid #1f2937; padding-bottom: 12px; margin-bottom: 14px; gap: 12px;
+    }
+    .paper-logo { max-width: 85px; max-height: 75px; object-fit: contain; display: none; }
+    .doc-title-box {
+      text-align: center; margin: 12px 0 18px; padding: 7px 14px;
+      border: 1.5px solid #1f2937; border-radius: 4px; font-weight: 800; font-size: 1.1rem;
+      background: #f9fafb;
+    }
+    #previewBody { white-space: pre-line; line-height: 1.75; }
+    table.doc-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.86rem; }
+    table.doc-table th, table.doc-table td { border: 1px solid #9ca3af; padding: 7px 8px; }
+    table.doc-table th { background: #f3f4f6; font-weight: 700; }
+    .totals-box {
+      width: 235px; margin-inline-start: auto; border: 1px solid #9ca3af;
+      border-radius: 4px; padding: 8px; font-size: 0.88rem; background: #f9fafb;
+    }
+    .totals-row { display: flex; justify-content: space-between; padding: 3px 0; }
+    .totals-row.grand { font-weight: 800; border-top: 1px solid #9ca3af; margin-top: 4px; padding-top: 5px; font-size: 0.96rem; }
+    .sig-area { margin-top: 28px; display: flex; justify-content: flex-end; }
+    .sig-box { text-align: center; min-width: 165px; }
+    .sig-box img { max-width: 170px; max-height: 75px; display: none; margin: 4px auto 0; }
+
+    /* التذييل التقني الرسمي غير المحرج */
+    .paper-footer {
+      position: absolute; bottom: 8px; left: 12px; right: 12px;
+      text-align: center; font-size: 8px; color: #6b7280;
+      border-top: 1px solid #e5e7eb; padding-top: 4px; z-index: 1;
+      direction: rtl;
+    }
+    footer.site-footer {
+      text-align: center; padding: 18px 12px; font-size: 0.82rem; color: var(--muted);
+    }
+    footer.site-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    .status-toast {
+      display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+      background: #ecfdf5; border: 1px solid #10b981; color: #065f46; font-size: 0.85rem; font-weight: 600;
+      text-align: center;
+    }
+
+    @media print {
+      body { background: #fff; }
+      header, .trust-banner, .editor-col, .print-actions, .status-toast, footer.site-footer { display: none !important; }
+      .container, .grid { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .paper { border: none; box-shadow: none; min-height: 270mm; padding: 12mm 14mm 18mm; }
+      .watermark { font-size: 16pt; color: rgba(6, 95, 70, 0.085) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📄 مولّد الوثائق الإدارية والفواتير الجاهزة (PDF)</h1>
+  <p>معلومات ودليل المغرب • المعقول | Maroc Info & Guide</p>
+  <div class="top-nav">
+    <a href="index.html">🏠 الدليل الرئيسي</a>
+    <a href="privacy.html">🔒 الخصوصية</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="trust-banner">
+    <span>⚡ <strong>سريع وآمن 100%:</strong> تُجهّز وثيقتك مباشرة على هاتفك بخصوصية تامة ودون تسجيل حساب.</span>
+    <a href="privacy.html">الخصوصية وشروط الاستخدام</a>
+  </div>
+
+  <div class="grid">
+    <!-- عمود الإدخال -->
+    <div class="card editor-col">
+      <h2>1. إعدادات الوثيقة والمعطيات</h2>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>نوع الوثيقة</label>
+          <select id="docType" onchange="onTypeChange()">
+            <optgroup label="الوثائق الإدارية للمواطن">
+              <option value="job">طلب عمل (Demande d'emploi)</option>
+              <option value="honor">تصريح بالشرف (Déclaration sur l'honneur)</option>
+              <option value="engagement">التزام (Engagement)</option>
+              <option value="procuration">وكالة خاصة (Procuration)</option>
+            </optgroup>
+            <optgroup label="الوثائق التجارية والمالية">
+              <option value="facture">فاتورة (Facture)</option>
+              <option value="devis">عرض ثمن (Devis)</option>
+              <option value="recu">وصل استلام / تسليم (Reçu)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>لغة الوثيقة</label>
+          <select id="docLang" onchange="onTypeChange()">
+            <option value="ar">العربية (AR)</option>
+            <option value="fr">الفرنسية (FR)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>الاسم الكامل / اسم المحل أو الشركة</label>
+          <input type="text" id="senderName" placeholder="مثال: محمد العلمي / شركة النور" oninput="renderDoc()" />
+        </div>
+        <div class="form-group">
+          <label>رقم البطاقة (CIN) أو (ICE)</label>
+          <input type="text" id="senderId" placeholder="مثال: J123456 أو ICE: 001234..." oninput="renderDoc()" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>المدينة والعنوان</label>
+          <input type="text" id="senderAddress" placeholder="مثال: أكادير / إنزكان" oninput="renderDoc()" />
+        </div>
+        <div class="form-group">
+          <label>الهاتف / البريد الإلكتروني</label>
+          <input type="text" id="senderPhone" placeholder="مثال: 0600000000" oninput="renderDoc()" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>الجهة المرسل إليها / اسم الزبون</label>
+          <input type="text" id="recipientName" placeholder="مثال: السيد مدير الشركة / الزبون" oninput="renderDoc()" />
+        </div>
+        <div class="form-group">
+          <label>التاريخ</label>
+          <input type="date" id="docDate" onchange="renderDoc()" />
+        </div>
+      </div>
+
+      <div id="commercialFields" style="display:none;">
+        <div class="row-2">
+          <div class="form-group">
+            <label>رقم الوثيقة التلقائي</label>
+            <input type="text" id="docNumber" oninput="renderDoc()" />
+          </div>
+          <div class="form-group">
+            <label>الضريبة على القيمة المضافة (TVA)</label>
+            <select id="tvaRate" onchange="renderDoc()">
+              <option value="0">بدون TVA (مقاول ذاتي / حرفي)</option>
+              <option value="20">TVA 20% (النسبة العادية)</option>
+              <option value="14">TVA 14%</option>
+              <option value="10">TVA 10%</option>
+              <option value="7">TVA 7%</option>
+            </select>
+          </div>
+        </div>
+
+        <label>السلع والخدمات (يمكنك إضافة عدد غير محدود)</label>
+        <div class="items-box">
+          <div id="itemsContainer"></div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="addItem()">+ إضافة سلعة أو خدمة</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="adminBodyGroup">
+        <label>نص الوثيقة (يمكنك تعديله بحرية حسب حاجتك)</label>
+        <textarea id="docBody" rows="6" oninput="renderDoc()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>شعار أو ختم (اختياري)</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="file" id="logoInput" accept="image/*" onchange="handleLogo(event)" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearLogo()">إزالة</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>التوقيع اليدوي بالإصبع (اختياري)</label>
+        <div class="sig-wrapper">
+          <canvas id="sigCanvas"></canvas>
+          <div class="sig-hint">✍️ ارسم توقيعك بإصبعك داخل المربع الأبيض أعلاه</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="clearSig()">🗑 مسح التوقيع وإعادته</button>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" class="btn btn-outline btn-sm" onclick="saveProfile()">💾 حفظ معطياتي للمرات القادمة</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearProfile()">🗑 حذف المحفوظات</button>
+      </div>
+    </div>
+
+    <!-- عمود المعاينة والتحميل -->
+    <div class="card">
+      <h2>2. معاينة الوثيقة الجاهزة</h2>
+      <div class="paper-wrap">
+        <div class="paper rtl" id="paperPreview">
+          <div class="watermark" id="watermarkEl">
+            معلومات ودليل المغرب • المعقول | info-maroc.lma3qoul.workers.dev<br/>
+            التطوير التقني: المعقول ديجيتال | infolma3qoul.lma3qoul.workers.dev • 0600044893
+          </div>
+
+          <div class="paper-content">
+            <div class="paper-header">
+              <div id="previewSender"></div>
+              <img id="previewLogo" class="paper-logo" alt="Logo" />
+            </div>
+
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+              <div id="previewRecipient"></div>
+              <div id="previewDate"></div>
+            </div>
+
+            <div class="doc-title-box" id="previewTitle">طلب عمل</div>
+
+            <div id="previewBody"></div>
+
+            <div id="previewCommercial" style="display:none;">
+              <table class="doc-table">
+                <thead>
+                  <tr id="tableHeadRow"></tr>
+                </thead>
+                <tbody id="tableBodyRows"></tbody>
+              </table>
+              <div class="totals-box" id="totalsBox"></div>
+              <div id="amountWords" style="margin-top:10px;font-weight:700;font-size:0.88rem;"></div>
+            </div>
+
+            <div class="sig-area">
+              <div class="sig-box">
+                <div id="sigLabel" style="font-weight:700;">الإمضاء والختم:</div>
+                <img id="previewSig" alt="Signature" />
+              </div>
+            </div>
+          </div>
+
+          <div class="paper-footer">
+            مرجع التحرير الإلكتروني: معلومات ودليل المغرب (info-maroc.lma3qoul.workers.dev) | التطوير التقني: المعقول ديجيتال (infolma3qoul.lma3qoul.workers.dev) • <span dir="ltr">+212 600 044 893</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-bar print-actions">
+        <button type="button" class="btn btn-primary" id="btnDownloadPdf" onclick="downloadRealPDF()">📥 تحميل ملف PDF جاهز</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨 طباعة</button>
+        <button type="button" class="btn btn-accent" onclick="shareWhatsApp()">📲 واتساب</button>
+      </div>
+      <div class="status-toast" id="statusToast"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  المعقول ديجيتال • Lma3qoul Digital • <span dir="ltr">+212 600 044 893</span> •
+  <a href="index.html">info-maroc.lma3qoul.workers.dev</a> •
+  <a href="privacy.html">الخصوصية وشروط الاستخدام</a>
+</footer>
+
+<script>
+  const templates = {
+    job: {
+      ar: {
+        title: "طلب عمل",
+        body: "سلام تام بوجود مولانا الإمام،\n\nوبعد، يشرفني أن أتقدم إلى سيادتكم بطلبي هذا قصد الترشح لشغل منصب عمل داخل مؤسستكم المحترمة.\n\nأحيطكم علماً أنني أتوفر على الجدية والمسؤولية والقدرة على الاندماج السريع في فريق العمل، وأضع رهن إشارتكم كافة مؤهلاتي وخبراتي لخدمة مصالح شركتكم.\n\nوفي انتظار ردكم الإيجابي، تفضلوا بقبول أسمى عبارات التقدير والاحترام.\n\nوالسلام."
+      },
+      fr: {
+        title: "DEMANDE D'EMPLOI",
+        body: "Madame, Monsieur,\n\nJ'ai l'honneur de solliciter votre haute bienveillance afin de bien vouloir examiner ma candidature pour un poste au sein de votre établissement.\n\nSérieux, dynamique et motivé, je suis prêt à m'investir pleinement dans les missions qui me seront confiées.\n\nDans l'attente d'une réponse favorable, veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées."
+      }
+    },
+    honor: {
+      ar: {
+        title: "تصريح بالشرف",
+        body: "أنا الموقع(ة) أسفله، أشهد وأصرح بشرفي وبكامل قواي العقلية والبدنية أن جميع المعلومات والمعطيات المصرح بها في هذا الملف صحيحة ومطابقة للواقع، وأتحمل كامل المسؤولية القانونية والإدارية في حالة ثبوت خلاف ذلك.\n\nحرر للإدلاء به عند الحاجة."
+      },
+      fr: {
+        title: "DÉCLARATION SUR L'HONNEUR",
+        body: "Je soussigné(e), certifie et déclare sur l'honneur l'exactitude et la sincérité de l'ensemble des renseignements fournis ci-dessus, et assume l'entière responsabilité en cas de fausse déclaration.\n\nFait pour servir et valoir ce que de droit."
+      }
+    },
+    engagement: {
+      ar: {
+        title: "التـــــزام",
+        body: "أنا الموقع(ة) أسفله، ألتزم التزاماً تاماً لا رجعة فيه باحترام كافة الشروط والضوابط المتفق عليها، والوفاء بجميع التزاماتي في الآجال المحددة دون أي تماطل.\n\nوقد حررت هذا الالتزام عن طواعية واختيار للإدلاء به عند الاقتضاء."
+      },
+      fr: {
+        title: "ENGAGEMENT",
+        body: "Je soussigné(e), m'engage fermement et irrévocablement à respecter l'ensemble des conditions convenues et à honorer mes obligations dans les délais fixés.\n\nEn foi de quoi, le présent engagement est établi pour servir et valoir ce que de droit."
+      }
+    },
+    procuration: {
+      ar: {
+        title: "وكالة خاصة",
+        body: "أنا الموقع(ة) أسفله، أوكل وأفوض بموجب هذه الوكالة السيد(ة): [اسم الوكيل ورقم بطاقته الوطنية]، لينوب عني ويقوم مقامي في إتمام الإجراءات الإدارية واستلام الوثائق الخاصة بي لدى المصالح المختصة.\n\nوكالة صحيحة نافذة المفعول."
+      },
+      fr: {
+        title: "PROCURATION SPÉCIALE",
+        body: "Je soussigné(e), donne par la présente procuration à M./Mme [Nom et CIN du mandataire], à l'effet d'accomplir en mon nom et pour mon compte les démarches administratives et retirer tout document me concernant.\n\nFait pour servir et valoir ce que de droit."
+      }
+    }
+  };
+
+  let items = [{ desc: "خدمة / منتج 1", qty: 1, price: 150 }];
+  let logoDataUrl = null;
+  let sigDataUrl = null;
+
+  function showToast(msg) {
+    const el = document.getElementById('statusToast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  }
+
+  function init() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('docDate').value = today;
+    document.getElementById('docNumber').value = "DOC-" + new Date().getFullYear() + "-001";
+    loadProfile();
+    renderItemsEditor();
+    onTypeChange();
+    setupCanvas();
+  }
+
+  function onTypeChange() {
+    const type = document.getElementById('docType').value;
+    const lang = document.getElementById('docLang').value;
+    const isComm = ['facture', 'devis', 'recu'].includes(type);
+
+    document.getElementById('commercialFields').style.display = isComm ? 'block' : 'none';
+    document.getElementById('adminBodyGroup').style.display = isComm ? 'none' : 'block';
+
+    if (!isComm && templates[type]) {
+      document.getElementById('docBody').value = templates[type][lang].body;
+    }
+    renderDoc();
+  }
+
+  function renderItemsEditor() {
+    const container = document.getElementById('itemsContainer');
+    container.innerHTML = '';
+    items.forEach((it, idx) => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML = `
+        <input type="text" value="${it.desc}" placeholder="الوصف" oninput="updateItem(${idx}, 'desc', this.value)" />
+        <input type="number" min="1" value="${it.qty}" placeholder="الكمية" oninput="updateItem(${idx}, 'qty', this.value)" />
+        <input type="number" min="0" step="0.01" value="${it.price}" placeholder="الثمن" oninput="updateItem(${idx}, 'price', this.value)" />
+        <button type="button" class="btn btn-danger" onclick="removeItem(${idx})">✕</button>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function addItem() {
+    items.push({ desc: "", qty: 1, price: 0 });
+    renderItemsEditor();
+    renderDoc();
+  }
+
+  function removeItem(idx) {
+    if (items.length > 1) {
+      items.splice(idx, 1);
+      renderItemsEditor();
+      renderDoc();
+    }
+  }
+
+  function updateItem(idx, key, val) {
+    items[idx][key] = key === 'desc' ? val : parseFloat(val) || 0;
+    renderDoc();
+  }
+
+  function renderDoc() {
+    const type = document.getElementById('docType').value;
+    const lang = document.getElementById('docLang').value;
+    const paper = document.getElementById('paperPreview');
+    paper.className = 'paper ' + (lang === 'ar' ? 'rtl' : 'ltr');
+
+    const sName = document.getElementById('senderName').value || (lang === 'ar' ? 'الاسم الكامل / اسم المحل' : 'Nom / Entreprise');
+    const sId = document.getElementById('senderId').value;
+    const sAddr = document.getElementById('senderAddress').value;
+    const sPhone = document.getElementById('senderPhone').value;
+    const rec = document.getElementById('recipientName').value;
+    const dateVal = document.getElementById('docDate').value;
+    const docNum = document.getElementById('docNumber').value;
+
+    document.getElementById('previewSender').innerHTML = `
+      <strong>${sName}</strong><br/>
+      ${sId ? `<span>${sId}</span><br/>` : ''}
+      ${sAddr ? `<span>${sAddr}</span><br/>` : ''}
+      ${sPhone ? `<span dir="ltr">${sPhone}</span>` : ''}
+    `;
+
+    document.getElementById('previewRecipient').innerHTML = rec
+      ? (lang === 'ar' ? `<strong>إلى السيد(ة):</strong> ${rec}` : `<strong>Client / Destinataire :</strong> ${rec}`)
+      : '';
+
+    const dateLabel = lang === 'ar' ? 'التاريخ:' : 'Date :';
+    const numLabel = lang === 'ar' ? 'رقم:' : 'N° :';
+    const isComm = ['facture', 'devis', 'recu'].includes(type);
+    document.getElementById('previewDate').innerHTML = `
+      ${isComm && docNum ? `<strong>${numLabel}</strong> ${docNum}<br/>` : ''}
+      <strong>${dateLabel}</strong> ${dateVal}
+    `;
+
+    const titlesMap = {
+      facture: { ar: 'فاتورة', fr: 'FACTURE' },
+      devis: { ar: 'عرض ثمن', fr: 'DEVIS' },
+      recu: { ar: 'وصل استلام / تسليم', fr: 'REÇU / BON DE LIVRAISON' }
+    };
+
+    document.getElementById('previewTitle').textContent = isComm
+      ? titlesMap[type][lang]
+      : templates[type][lang].title;
+
+    document.getElementById('sigLabel').textContent = lang === 'ar' ? 'الإمضاء والختم:' : 'Signature et cachet :';
+
+    if (!isComm) {
+      document.getElementById('previewBody').style.display = 'block';
+      document.getElementById('previewCommercial').style.display = 'none';
+      document.getElementById('previewBody').textContent = document.getElementById('docBody').value;
+    } else {
+      document.getElementById('previewBody').style.display = 'none';
+      document.getElementById('previewCommercial').style.display = 'block';
+
+      document.getElementById('tableHeadRow').innerHTML = lang === 'ar'
+        ? '<th>البيان / الخدمة</th><th>الكمية</th><th>ثمن الوحدة</th><th>المجموع</th>'
+        : '<th>Désignation</th><th>Qté</th><th>P.U (DH)</th><th>Total (DH)</th>';
+
+      const tbody = document.getElementById('tableBodyRows');
+      tbody.innerHTML = '';
+      let totalHT = 0;
+      items.forEach(it => {
+        const lineTotal = (it.qty || 0) * (it.price || 0);
+        totalHT += lineTotal;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${it.desc || '-'}</td><td>${it.qty}</td><td>${it.price.toFixed(2)}</td><td>${lineTotal.toFixed(2)}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      const tvaRate = parseFloat(document.getElementById('tvaRate').value) || 0;
+      const tvaAmount = totalHT * (tvaRate / 100);
+      const totalTTC = totalHT + tvaAmount;
+
+      let totalsHtml = '';
+      if (tvaRate > 0) {
+        totalsHtml += `<div class="totals-row"><span>${lang === 'ar' ? 'المجموع الصافي (HT):' : 'Total HT :'}</span><span>${totalHT.toFixed(2)} DH</span></div>`;
+        totalsHtml += `<div class="totals-row"><span>TVA (${tvaRate}%):</span><span>${tvaAmount.toFixed(2)} DH</span></div>`;
+      }
+      totalsHtml += `<div class="totals-row grand"><span>${lang === 'ar' ? 'المجموع الإجمالي:' : 'Total TTC :'}</span><span>${totalTTC.toFixed(2)} DH</span></div>`;
+      document.getElementById('totalsBox').innerHTML = totalsHtml;
+
+      document.getElementById('amountWords').textContent = lang === 'ar'
+        ? `حُدّد المبلغ الإجمالي في: ${totalTTC.toFixed(2)} درهم مغربي.`
+        : `Arrêté le présent document à la somme de : ${totalTTC.toFixed(2)} Dirhams.`;
+    }
+  }
+
+  function handleLogo(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      logoDataUrl = ev.target.result;
+      const img = document.getElementById('previewLogo');
+      img.src = logoDataUrl;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearLogo() {
+    logoDataUrl = null;
+    document.getElementById('logoInput').value = '';
+    const img = document.getElementById('previewLogo');
+    img.src = '';
+    img.style.display = 'none';
+  }
+
+  /* إصلاح جذري للتوقيع اليدوي باستخدام PointerEvent + تحجيم ديناميكي */
+  let canvas, ctx, isDrawing = false, hasSigned = false;
+
+  function resizeSigCanvas() {
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(rect.width, 280);
+    const h = 135;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#0f172a';
+  }
+
+  function setupCanvas() {
+    canvas = document.getElementById('sigCanvas');
+    ctx = canvas.getContext('2d');
+    resizeSigCanvas();
+    window.addEventListener('resize', () => { if (!hasSigned) resizeSigCanvas(); });
+
+    const getCoords = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      hasSigned = true;
+      const pos = getCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCoords(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    const stopDrawing = (e) => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      sigDataUrl = canvas.toDataURL('image/png');
+      const img = document.getElementById('previewSig');
+      img.src = sigDataUrl;
+      img.style.display = 'block';
+    };
+
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+  }
+
+  function clearSig() {
+    hasSigned = false;
+    sigDataUrl = null;
+    resizeSigCanvas();
+    const img = document.getElementById('previewSig');
+    img.src = '';
+    img.style.display = 'none';
+  }
+
+  function saveProfile() {
+    const data = {
+      senderName: document.getElementById('senderName').value,
+      senderId: document.getElementById('senderId').value,
+      senderAddress: document.getElementById('senderAddress').value,
+      senderPhone: document.getElementById('senderPhone').value
+    };
+    localStorage.setItem('lma3qoul_doc_profile', JSON.stringify(data));
+    showToast('✅ تم حفظ معطياتك في متصفح هاتفك بنجاح.');
+  }
+
+  function loadProfile() {
+    const raw = localStorage.getItem('lma3qoul_doc_profile');
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.senderName) document.getElementById('senderName').value = d.senderName;
+    if (d.senderId) document.getElementById('senderId').value = d.senderId;
+    if (d.senderAddress) document.getElementById('senderAddress').value = d.senderAddress;
+    if (d.senderPhone) document.getElementById('senderPhone').value = d.senderPhone;
+  }
+
+  function clearProfile() {
+    localStorage.removeItem('lma3qoul_doc_profile');
+    showToast('🗑 تم حذف المعطيات المحفوظة من هاتفك.');
+  }
+
+  function shareWhatsApp() {
+    const title = document.getElementById('previewTitle').textContent;
+    const sender = document.getElementById('senderName').value || 'المعقول';
+    const text = `📄 *${title}*\nمن طرف: ${sender}\n\nتم الإعداد مجاناً عبر: معلومات ودليل المغرب • المعقول\nhttps://info-maroc.lma3qoul.workers.dev/`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  }
+
+  /* مولّد ملف PDF حقيقي 100% (A4) بدون مكتبات خارجية مع العلامة المائية والتوقيع والخط العربي */
+  function wrapTextLines(ctx, text, maxWidth) {
+    const paragraphs = text.split('\n');
+    const lines = [];
+    paragraphs.forEach(p => {
+      if (!p.trim()) { lines.push(''); return; }
+      const words = p.split(' ');
+      let current = '';
+      words.forEach(w => {
+        const test = current ? current + ' ' + w : w;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = w;
+        } else {
+          current = test;
+        }
+      });
+      if (current) lines.push(current);
+    });
+    return lines;
+  }
+
+  function loadImageAsync(src) {
+    return new Promise((resolve) => {
+      if (!src) { resolve(null); return; }
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  async function downloadRealPDF() {
+    const btn = document.getElementById('btnDownloadPdf');
+    btn.textContent = '⏳ جاري إنشاء ملف PDF...';
+    btn.disabled = true;
+
+    try {
+      const W = 1240, H = 1754; // A4 at 150 DPI
+      const pdfCanvas = document.createElement('canvas');
+      pdfCanvas.width = W;
+      pdfCanvas.height = H;
+      const c = pdfCanvas.getContext('2d');
+
+      // خلفية بيضاء نقية
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, W, H);
+
+      const type = document.getElementById('docType').value;
+      const lang = document.getElementById('docLang').value;
+      const isRtl = (lang === 'ar');
+      const isComm = ['facture', 'devis', 'recu'].includes(type);
+
+      // 1. رسم العلامة المائية المائلة في منتصف خلفية الورقة (Watermark)
+      c.save();
+      c.translate(W / 2, H / 2);
+      c.rotate(-28 * Math.PI / 180);
+      c.fillStyle = 'rgba(6, 95, 70, 0.085)';
+      c.textAlign = 'center';
+      c.font = 'bold 28px Tahoma, Arial, sans-serif';
+      c.fillText('معلومات ودليل المغرب • المعقول | info-maroc.lma3qoul.workers.dev', 0, -22);
+      c.font = 'bold 24px Tahoma, Arial, sans-serif';
+      c.fillText('التطوير التقني: المعقول ديجيتال | infolma3qoul.lma3qoul.workers.dev • 0600044893', 0, 22);
+      c.restore();
+
+      const margin = 90;
+      let y = 90;
+
+      // 2. رسم الشعار إن وجد
+      const logoImg = await loadImageAsync(logoDataUrl);
+      if (logoImg) {
+        const maxL = 130;
+        const ratio = Math.min(maxL / logoImg.width, maxL / logoImg.height);
+        const lw = logoImg.width * ratio;
+        const lh = logoImg.height * ratio;
+        const lx = isRtl ? margin : (W - margin - lw);
+        c.drawImage(logoImg, lx, y, lw, lh);
+      }
+
+      // 3. بيانات المرسل
+      c.fillStyle = '#111827';
+      c.direction = isRtl ? 'rtl' : 'ltr';
+      c.textAlign = isRtl ? 'right' : 'left';
+      const startX = isRtl ? (W - margin) : margin;
+
+      const sName = document.getElementById('senderName').value || (isRtl ? 'الاسم الكامل / اسم المحل' : 'Nom / Entreprise');
+      const sId = document.getElementById('senderId').value;
+      const sAddr = document.getElementById('senderAddress').value;
+      const sPhone = document.getElementById('senderPhone').value;
+
+      c.font = 'bold 26px Tahoma, Arial, sans-serif';
+      c.fillText(sName, startX, y + 28);
+      y += 62;
+      c.font = '21px Tahoma, Arial, sans-serif';
+      c.fillStyle = '#374151';
+      if (sId) { c.fillText(sId, startX, y); y += 32; }
+      if (sAddr) { c.fillText(sAddr, startX, y); y += 32; }
+      if (sPhone) { c.fillText(sPhone, startX, y); y += 32; }
+
+      y = Math.max(y + 20, 235);
+      c.strokeStyle = '#1f2937';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(margin, y);
+      c.lineTo(W - margin, y);
+      c.stroke();
+      y += 45;
+
+      // 4. التاريخ ورقم الوثيقة والمرسل إليه
+      const rec = document.getElementById('recipientName').value;
+      const dateVal = document.getElementById('docDate').value;
+      const docNum = document.getElementById('docNumber').value;
+
+      c.fillStyle = '#111827';
+      c.font = 'bold 22px Tahoma, Arial, sans-serif';
+      if (rec) {
+        const recTxt = isRtl ? `إلى السيد(ة): ${rec}` : `Client / Destinataire : ${rec}`;
+        c.fillText(recTxt, startX, y);
+      }
+      c.textAlign = isRtl ? 'left' : 'right';
+      const oppX = isRtl ? margin : (W - margin);
+      const dateTxt = (isRtl ? 'التاريخ: ' : 'Date : ') + dateVal;
+      c.fillText(dateTxt, oppX, y);
+      if (isComm && docNum) {
+        y += 32;
+        c.fillText((isRtl ? 'رقم: ' : 'N° : ') + docNum, oppX, y);
+      }
+      y += 55;
+
+      // 5. إطار عنوان الوثيقة
+      const titleStr = document.getElementById('previewTitle').textContent;
+      c.fillStyle = '#f9fafb';
+      c.fillRect(margin, y, W - margin * 2, 64);
+      c.strokeStyle = '#1f2937';
+      c.lineWidth = 2;
+      c.strokeRect(margin, y, W - margin * 2, 64);
+
+      c.fillStyle = '#111827';
+      c.textAlign = 'center';
+      c.font = 'bold 30px Tahoma, Arial, sans-serif';
+      c.fillText(titleStr, W / 2, y + 42);
+      y += 115;
+
+      // 6. محتوى الوثيقة أو جدول الفاتورة
+      c.textAlign = isRtl ? 'right' : 'left';
+      if (!isComm) {
+        c.font = '24px Tahoma, Arial, sans-serif';
+        c.fillStyle = '#1f2937';
+        const bodyText = document.getElementById('docBody').value;
+        const lines = wrapTextLines(c, bodyText, W - margin * 2);
+        lines.forEach(line => {
+          c.fillText(line, startX, y);
+          y += 42;
+        });
+      } else {
+        // رسم جدول السلع والخدمات
+        const tableW = W - margin * 2;
+        const colWidths = [tableW * 0.48, tableW * 0.14, tableW * 0.19, tableW * 0.19];
+        const headers = isRtl
+          ? ['البيان / الخدمة', 'الكمية', 'ثمن الوحدة', 'المجموع']
+          : ['Désignation', 'Qté', 'P.U (DH)', 'Total (DH)'];
+
+        c.fillStyle = '#f3f4f6';
+        c.fillRect(margin, y, tableW, 48);
+        c.strokeStyle = '#9ca3af';
+        c.lineWidth = 1.5;
+        c.strokeRect(margin, y, tableW, 48);
+
+        c.fillStyle = '#111827';
+        c.font = 'bold 21px Tahoma, Arial, sans-serif';
+        let curX = isRtl ? (W - margin) : margin;
+        headers.forEach((h, i) => {
+          const cw = colWidths[i];
+          const tx = isRtl ? (curX - 12) : (curX + 12);
+          c.fillText(h, tx, y + 32);
+          curX += isRtl ? -cw : cw;
+        });
+        y += 48;
+
+        c.font = '20px Tahoma, Arial, sans-serif';
+        let totalHT = 0;
+        items.forEach(it => {
+          const lineTotal = (it.qty || 0) * (it.price || 0);
+          totalHT += lineTotal;
+          c.strokeRect(margin, y, tableW, 44);
+          const vals = [it.desc || '-', String(it.qty), it.price.toFixed(2), lineTotal.toFixed(2)];
+          let rx = isRtl ? (W - margin) : margin;
+          vals.forEach((v, i) => {
+            const cw = colWidths[i];
+            const tx = isRtl ? (rx - 12) : (rx + 12);
+            c.fillText(v, tx, y + 30);
+            rx += isRtl ? -cw : cw;
+          });
+          y += 44;
+        });
+
+        y += 28;
+        const tvaRate = parseFloat(document.getElementById('tvaRate').value) || 0;
+        const tvaAmount = totalHT * (tvaRate / 100);
+        const totalTTC = totalHT + tvaAmount;
+
+        const boxW = 420;
+        const boxX = isRtl ? margin : (W - margin - boxW);
+        const boxH = tvaRate > 0 ? 135 : 65;
+        c.fillStyle = '#f9fafb';
+        c.fillRect(boxX, y, boxW, boxH);
+        c.strokeRect(boxX, y, boxW, boxH);
+
+        c.fillStyle = '#111827';
+        let ty = y + 36;
+        if (tvaRate > 0) {
+          c.font = '21px Tahoma, Arial, sans-serif';
+          c.fillText((isRtl ? 'المجموع الصافي: ' : 'Total HT : ') + totalHT.toFixed(2) + ' DH', isRtl ? (boxX + boxW - 16) : (boxX + 16), ty);
+          ty += 36;
+          c.fillText(`TVA (${tvaRate}%): ` + tvaAmount.toFixed(2) + ' DH', isRtl ? (boxX + boxW - 16) : (boxX + 16), ty);
+          ty += 42;
+        }
+        c.font = 'bold 24px Tahoma, Arial, sans-serif';
+        c.fillText((isRtl ? 'المجموع الإجمالي: ' : 'Total TTC : ') + totalTTC.toFixed(2) + ' DH', isRtl ? (boxX + boxW - 16) : (boxX + 16), ty);
+        y += boxH + 35;
+
+        c.font = 'bold 22px Tahoma, Arial, sans-serif';
+        const wordsStr = isRtl
+          ? `حُدّد المبلغ الإجمالي في: ${totalTTC.toFixed(2)} درهم مغربي.`
+          : `Arrêté le présent document à la somme de : ${totalTTC.toFixed(2)} Dirhams.`;
+        c.fillText(wordsStr, startX, y);
+        y += 45;
+      }
+
+      // 7. منطقة الإمضاء والتوقيع اليدوي
+      y = Math.max(y + 40, 1280);
+      const sigX = isRtl ? (margin + 160) : (W - margin - 160);
+      c.textAlign = 'center';
+      c.font = 'bold 23px Tahoma, Arial, sans-serif';
+      c.fillStyle = '#111827';
+      c.fillText(isRtl ? 'الإمضاء والختم:' : 'Signature et cachet :', sigX, y);
+
+      const sigImg = await loadImageAsync(sigDataUrl);
+      if (sigImg) {
+        c.drawImage(sigImg, sigX - 130, y + 14, 260, 105);
+      }
+
+      // 8. التذييل التقني الرسمي في أسفل الورقة
+      c.strokeStyle = '#e5e7eb';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(margin, H - 78);
+      c.lineTo(W - margin, H - 78);
+      c.stroke();
+
+      c.direction = 'rtl';
+      c.textAlign = 'center';
+      c.fillStyle = '#6b7280';
+      c.font = '15px Tahoma, Arial, sans-serif';
+      c.fillText('مرجع التحرير الإلكتروني: معلومات ودليل المغرب (info-maroc.lma3qoul.workers.dev) | التطوير التقني: المعقول ديجيتال (infolma3qoul.lma3qoul.workers.dev) • +212 600 044 893', W / 2, H - 48);
+
+      // 9. تحويل الصورة عالية الدقة إلى ملف PDF A4 قياسي حقيقي 100%
+      const jpegDataUrl = pdfCanvas.toDataURL('image/jpeg', 0.92);
+      const base64Data = jpegDataUrl.split(',')[1];
+      const binaryStr = atob(base64Data);
+      const imgBytes = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i++) imgBytes[i] = binaryStr.charCodeAt(i);
+
+      const pdfBlob = buildSinglePagePDF(imgBytes, W, H);
+      const blobUrl = URL.createObjectURL(pdfBlob);
+
+      const fileName = `${type}-lma3qoul-${dateVal || 'doc'}.pdf`;
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+
+      showToast('✅ تم تحميل ملف PDF بنجاح إلى مجلد التنزيلات في هاتفك!');
+    } catch (err) {
+      alert('حدث خطأ أثناء إنشاء PDF، يمكنك استخدام زر الطباعة كبديل.');
+    } finally {
+      btn.textContent = '📥 تحميل ملف PDF جاهز';
+      btn.disabled = false;
+    }
+  }
+
+  /* بناء بنية ملف PDF 1.4 قياسي بدون أي مكتبات خارجية */
+  function buildSinglePagePDF(jpegBytes, imgW, imgH) {
+    const encoder = new TextEncoder();
+    const parts = [];
+    const offsets = [0];
+    let length = 0;
+
+    function pushStr(str) {
+      const b = encoder.encode(str);
+      parts.push(b);
+      length += b.length;
+    }
+    function pushBytes(b) {
+      parts.push(b);
+      length += b.length;
+    }
+
+    pushStr("%PDF-1.4\n");
+
+    // 1: Catalog
+    offsets.push(length);
+    pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+    // 2: Pages
+    offsets.push(length);
+    pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+    // 3: Page (A4: 595.28 x 841.89 pt)
+    offsets.push(length);
+    pushStr("3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im1 4 0 R >> >> /MediaBox [0 0 595.28 841.89] /Contents 5 0 R >>\nendobj\n");
+
+    // 4: Image XObject
+    offsets.push(length);
+    pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+    pushBytes(jpegBytes);
+    pushStr("\nendstream\nendobj\n");
+
+    // 5: Content Stream
+    const contentStream = "q\n595.28 0 0 841.89 0 0 cm\n/Im1 Do\nQ\n";
+    offsets.push(length);
+    pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+    // xref
+    const xrefStart = length;
+    pushStr(`xref\n0 ${offsets.length}\n`);
+    pushStr("0000000000 65535 f \n");
+    for (let i = 1; i < offsets.length; i++) {
+      pushStr(String(offsets[i]).padStart(10, '0') + " 00000 n \n");
+    }
+
+    pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+    return new Blob(parts, { type: "application/pdf" });
+  }
+
+  init();
+</script>
+</body>
+</html>
