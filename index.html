@@ -936,6 +936,12 @@
   document.getElementById('lma3qoulResetSearch').addEventListener('click', () => { inputEl.value = ''; runLiveSearch(); });
 })();
 </script>
+<!-- SHARE -->
+<style>.l-sh{margin-top:8px;padding:8px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;width:100%}.l-hi{outline:3px solid #16a34a!important;box-shadow:0 8px 20px rgba(22,163,74,.25)!important}</style>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{const p=new URLSearchParams(location.search).get("store");document.querySelectorAll('a[href*="wa.me"]').forEach((a,i)=>{if((a.href||"").includes("600044893"))return;const c=a.closest('div[class*="card"],article,.store-item')||a.parentElement;if(!c||c.dataset.sh)return;c.dataset.sh=1;const id="p"+(i+1),nm=(c.querySelector("h2,h3,h4,strong")?.innerText||"متجر").trim(),u=location.origin+location.pathname+"?store="+id,b=document.createElement("button");b.type="button";b.className="l-sh";b.textContent="📤 مشاركة رابط المحل";b.onclick=()=>{const t=`اكتشف "${nm}" على دليل المغرب • المعقول:\n${u}`;navigator.share?navigator.share({title:nm,text:t,url:u}):(navigator.clipboard.writeText(t),b.textContent="✅ تم نسخ الرابط!",setTimeout(()=>b.textContent="📤 مشاركة رابط المحل",2e3))};c.appendChild(b);if(p===id)setTimeout(()=>{c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("l-hi")},400)})});
+</script>
+<!-- END -->
 
 </body>
 </html>
