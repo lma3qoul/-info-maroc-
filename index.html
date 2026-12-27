@@ -917,6 +917,25 @@
     '<p style="margin:0 0 12px;color:#374151;font-size:0.9rem;">سجّل مشروعك الآن بـ 150 درهم مدى الحياة (0% عمولة) وكن الأول في مدينتك!</p>' +
     '<a href="https://wa.me/212600044893" target="_blank" style="display:inline-block;background:#059669;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:700;font-size:0.88rem;margin:4px;">📲 سجّل مشروعك عبر واتساب</a>' +
     '<button type="button" id="lma3qoulResetSearch" style="background:#fff;border:1px solid #d1d5db;color:#374151;padding:9px 14px;border-radius:8px;font-weight:600;font-size:0.88rem;cursor:pointer;margin:4px;">عرض جميع المحلات</button></div>';
+  const parentSection = selectEl.closest('div') || selectEl.parentNode;
+  parentSection.parentNode.insertBefore(searchWrap, parentSection);
+  const inputEl = document.getElementById('lma3qoulLiveSearch');
+  const noResBox = document.getElementById('lma3qoulNoResultBox');
+  function runLiveSearch() {
+    const q = inputEl.value.trim().toLowerCase();
+    const cards = Array.from(document.querySelectorAll('article, .card, .listing-card, .biz-card')).filter(el => el.querySelector('img') && el.textContent.includes('واتساب'));
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const match = !q || card.textContent.toLowerCase().includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) visibleCount++;
+    });
+    noResBox.style.display = (q && visibleCount === 0) ? 'block' : 'none';
+  }
+  inputEl.addEventListener('input', runLiveSearch);
+  document.getElementById('lma3qoulResetSearch').addEventListener('click', () => { inputEl.value = ''; runLiveSearch(); });
+})();
+</script>
 
 </body>
 </html>
