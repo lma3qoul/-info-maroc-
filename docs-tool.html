@@ -1032,7 +1032,8 @@
 </script> 
   <!-- WA-DOC -->
 <script>
-document.addEventListener("DOMContentLoaded",()=>{const b=[...document.querySelectorAll("button")].find(x=>x.innerText.includes("PDF")||x.innerText.includes("تحميل"));if(b&&!document.getElementById("lWaDoc")){const w=document.createElement("button");w.id="lWaDoc";w.type="button";w.textContent="📲 إرسال الوثيقة عبر واتساب";w.style.cssText="background:#25D366;color:#fff;border:none;padding:12px 18px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;margin:8px 0;width:100%";w.onclick=()=>{alert("💡 اضغط أولاً على زر (تحميل PDF) لحفظ الوثيقة في هاتفك، وسيتم فتح واتساب الآن لإرسالها.");window.open("https://wa.me"+encodeURIComponent("تفضل، هذه الوثيقة تم إنشاؤها مجاناً عبر منصة «معلومات ودليل المغرب • المعقول»:\nhttps://workers.dev"),"_blank")};b.parentNode.insertBefore(w,b.nextSibling)}});
+document.addEventListener("DOMContentLoaded",()=>{const b=[...document.querySelectorAll("button")].find(x=>x.innerText.includes("PDF")||x.innerText.includes("تحميل"));if(b&&!document.getElementById("lWaDoc")){const w=document.createElement("button");w.id="lWaDoc";w.type="button";w.textContent="📲 إرسال الوثيقة عبر واتساب";w.style.cssText="background:#25D366;color:#fff;border:none;padding:12px 18px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;margin:8px 0;width:100%";w.onclick=()=>{alert("💡 اضغط أولاً على زر (تحميل PDF) لحفظ الوثيقة في هاتفك، وسيتم فتح واتساب الآن لإرسالها.");window.open("https://wa.me"+encodeURIComponent("تفضل، هذه الوثيقة تم إنشاؤها مجاناً عبر منصة «معلومات ودليل المغرب • المعقول»:\n"+location.origin+"/docs-tool.html"),"_blank")};b.parentNode.insertBefore(w,b.nextSibling)}});
+
 </script>
 <!-- END -->
 
