@@ -935,7 +935,11 @@
       }
     })();
 
-    // 2. Cloud Visit Counter (Preserved CounterAPI)
+    // 2. Cloud Visit Counter (Preserved CounterAPI) 
+        let localVisits = parseInt(localStorage.getItem('tiqapro_visits') || '284', 10) + 1;
+    localStorage.setItem('tiqapro_visits', localVisits);
+    document.getElementById('visitCounter').textContent = localVisits;
+    
     fetch('https://api.counterapi.dev/v1/lma3qoul-info-maroc/visits/up')
       .then(res => res.json())
       .then(data => {
