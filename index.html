@@ -631,10 +631,11 @@
   <div class="container search-box-wrap">
     <div class="search-panel">
       <div class="filter-grid">
-        <input type="text" id="lma3qoulLiveSearch" class="input-ctrl" oninput="filterDirectory()" placeholder="ابحث بالاسم، النشاط، أو المدينة (مثال: زربية، أفرشة، أكادير...)" />
+        <input type="text" id="lma3qoulLiveSearch" class="input-ctrl" oninput="filterDirectory()" placeholder="ابحث بالاسم، النشاط، أو المدينة (مثال: زربية، أفرشة، جبس، أكادير...)" />
         <select id="cityFilter" class="input-ctrl" onchange="filterDirectory()">
           <option value="all">جميع المدن المغربية (40 مدينة)</option>
           <option value="أكادير">أكادير (Agadir)</option>
+          <option value="أيت ملول">أيت ملول (Aït Melloul)</option>
           <option value="إنزكان">إنزكان (Inezgane)</option>
           <option value="أولاد تايمة">أولاد تايمة (Oulad Teima)</option>
           <option value="الدار البيضاء">الدار البيضاء (Casablanca)</option>
@@ -658,6 +659,7 @@
         <select id="catFilter" class="input-ctrl" onchange="filterDirectory()">
           <option value="all">جميع التخصصات</option>
           <option value="أثاث ومفروشات">أثاث ومفروشات</option>
+          <option value="جبس وديكور">جبس وديكور</option>
           <option value="زرابي وصناعة تقليدية">زرابي وصناعة تقليدية</option>
           <option value="ملابس وأقمشة">ملابس وأقمشة</option>
           <option value="خدمات رقمية وتصميم">خدمات رقمية وتصميم</option>
@@ -710,29 +712,65 @@
           </div>
           <div class="biz-actions">
             <a href="https://wa.me/212678416917" target="_blank" class="btn-wa-sm">واتساب مباشر</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=9CMG%2BVXH+Agadir" target="_blank" class="btn-map-sm">الموقع GPS</a>
+            <a href="https://hamzatapisagadir.tiqapro.com" target="_blank" class="btn-map-sm">الموقع الرسمي</a>
           </div>
         </article>
 
-        <!-- 3. Nadia -->
-        <article class="biz-card" data-city="أكادير" data-cat="ملابس وأقمشة" data-search="لو بودوار دو لانج نادية le boudoir du linge أكادير زنقة البرتقال">
+        <!-- 3. Le Boudoir du Linge -->
+        <article class="biz-card" data-city="أكادير" data-cat="ملابس وأقمشة" data-search="لو بودوار دو لانج le boudoir du linge أكادير زنقة البرتقال concept store">
           <div class="biz-img-wrap">
-            <img src="nadia.jpeg" alt="لو بودوار دو لانج - نادية" loading="lazy" />
+            <img src="nadia.jpeg" alt="Le Boudoir du Linge" loading="lazy" />
             <span class="city-tag">أكادير • زنقة البرتقال</span>
             <span class="cat-tag">ملابس وأقمشة</span>
           </div>
           <div class="biz-body">
-            <h3>لو بودوار دو لانج - نادية</h3>
-            <div class="biz-loc">زنقة البرتقال، أكادير • GPS: C9FX+5GQ</div>
-            <p class="biz-desc">أرقى مستلزمات المنزل والأغطية الفاخرة والملابس المنزلية بجودة ممتازة وخدمة زبناء راقية.</p>
+            <h3>لو بودوار دو لانج (Le Boudoir du Linge)</h3>
+            <div class="biz-loc">زنقة البرتقال، أكادير • Concept Store</div>
+            <p class="biz-desc">أرقى مستلزمات المنزل والأغطية الفاخرة والأزياء الأنيقة والإكسسوارات بجودة ممتازة وخدمة راقية.</p>
           </div>
           <div class="biz-actions">
             <a href="https://wa.me/212661286322" target="_blank" class="btn-wa-sm">واتساب مباشر</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=C9FX%2B5GQ+Rue+des+Orangers+Agadir" target="_blank" class="btn-map-sm">الموقع GPS</a>
+            <a href="https://leboudoiredulinge.tiqapro.com" target="_blank" class="btn-map-sm">الموقع الرسمي</a>
           </div>
         </article>
 
-        <!-- 4. Lma3qoul Digital -->
+        <!-- 4. Damobat -->
+        <article class="biz-card" data-city="أيت ملول" data-cat="جبس وديكور" data-search="دامو الجبس damobat حسن الدامو أيت ملول جبس وديكور إنارة مخفية">
+          <div class="biz-img-wrap">
+            <img src="damobat.jpeg" onerror="this.src='logo.jpeg'" alt="دامو الجبس - أيت ملول" loading="lazy" />
+            <span class="city-tag">أيت ملول • N10</span>
+            <span class="cat-tag">جبس وديكور</span>
+          </div>
+          <div class="biz-body">
+            <h3>دامو الجبس - أيت ملول (Damobat)</h3>
+            <div class="biz-loc">الطريق الوطنية N10، أيت ملول • GPS: 9G6W+H6F</div>
+            <p class="biz-desc">معلم جبس وديكور معتمد: أسقف عصرية بإنارة مخفية LED، نقش مغربي تقليدي، وأسقف مستعارة Dalles.</p>
+          </div>
+          <div class="biz-actions">
+            <a href="https://wa.me/212661322477" target="_blank" class="btn-wa-sm">واتساب مباشر</a>
+            <a href="https://damobat.tiqapro.com" target="_blank" class="btn-map-sm">الموقع الرسمي</a>
+          </div>
+        </article>
+
+        <!-- 5. Africhat Wassim -->
+        <article class="biz-card" data-city="أيت ملول" data-cat="أثاث ومفروشات" data-search="أفرشة وسيم أزرو أيت ملول صالونات مغربية سدادر ستائر wassim">
+          <div class="biz-img-wrap">
+            <img src="wassim.jpeg" onerror="this.src='arif.jpeg'" alt="أفرشة وسيم - أزرو أيت ملول" loading="lazy" />
+            <span class="city-tag">أيت ملول • أزرو</span>
+            <span class="cat-tag">أثاث ومفروشات</span>
+          </div>
+          <div class="biz-body">
+            <h3>أفرشة وسيم - أزرو أيت ملول</h3>
+            <div class="biz-loc">حي أزرو، أيت ملول • GPS: 30.3637, -9.4523</div>
+            <p class="biz-desc">تفصيل الصالونات المغربية العصرية والتقليدية، السدادر، الأسرة المبطنة (كابيتوني)، والستائر الراقية.</p>
+          </div>
+          <div class="biz-actions">
+            <a href="https://wa.me/212666348943" target="_blank" class="btn-wa-sm">واتساب مباشر</a>
+            <a href="https://africhat-wassim.lma3qoul.workers.dev/" target="_blank" class="btn-map-sm">البطاقة الرقمية</a>
+          </div>
+        </article>
+
+        <!-- 6. Lma3qoul Digital -->
         <article class="biz-card" data-city="إنزكان" data-cat="خدمات رقمية وتصميم" data-search="المعقول ديجيتال lma3qoul digital tiqapro إنزكان أكادير أولاد تايمة">
           <div class="biz-img-wrap">
             <img src="logo.jpeg" alt="المعقول ديجيتال" loading="lazy" />
