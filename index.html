@@ -1,276 +1,553 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>معلومات ودليل المغرب • المعقول | TiqaPro Digital Agency</title>
-  <meta name="description" content="الدليل الرقمي المعتمد للمغرب - مؤسسات وحرفيون موثوقون وتواصل مباشر 0% عمولة في أكادير، أيت ملول، وتيزنيت.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>معلومات ودليل المغرب • المعقول | TiqaPro Digital</title>
+  <meta name="description" content="الدليل المعتمد للمؤسسات، المتاجر والحرفيين في المغرب (أكادير، أيت ملول، إنزكان). تواصل مباشر مع أصحاب المشاريع الموثوقين بدون وسطاء." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f172a;
-      --secondary: #1e293b;
-      --accent: #059669;
-      --accent-light: #ecfdf5;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
-    
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
     /* Header */
-    .navbar { background: var(--primary); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
-    .brand span { color: #34d399; }
-    .lang-switch { display: flex; gap: 6px; }
-    .lang-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: 0.2s; }
-    .lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .agency-pill {
+      background: var(--blue);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .lang-select {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: end;
+    }
+    .brand-title h1 {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .globe-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
 
-    /* Hero */
-    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 40px 20px 50px; text-align: center; }
-    .hero h1 { font-size: 1.8rem; margin-bottom: 14px; font-weight: 800; }
-    .trust-bar { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; background: rgba(255,255,255,0.08); padding: 10px 18px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; color: #e2e8f0; }
-    .trust-item { display: flex; align-items: center; gap: 6px; }
-    .trust-item svg { color: #34d399; }
+    /* Trust Bar (Google Verified & Zero Commission) */
+    .trust-strip {
+      max-width: 1040px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+    .trust-strip-inner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-dot {
+      color: #34d399;
+      font-weight: 900;
+    }
 
-    /* Filters */
-    .container { max-width: 1000px; margin: -26px auto 0; padding: 0 16px; }
-    .filter-panel { background: var(--card); padding: 20px; border-radius: 14px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.06); border: 1px solid var(--border); margin-bottom: 24px; }
-    .filter-group { margin-bottom: 16px; }
-    .filter-group:last-child { margin-bottom: 0; }
-    .filter-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; display: block; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500; transition: all 0.2s; }
-    .pill:hover { background: #e2e8f0; }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    /* Search & Filters */
+    .filter-wrap {
+      max-width: 1040px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+    .filter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .filter-box { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+    .filter-input, .filter-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f8fafc;
+    }
 
-    /* Grid & Cards */
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-    .section-header h2 { font-size: 1.25rem; font-weight: 700; }
-    .count-badge { background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
-    .card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; }
-    .city-tag { background: #f1f5f9; color: var(--primary); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
-    .verified-tag { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: 0.78rem; font-weight: 600; }
-    .card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--primary); }
-    .cat-tag { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; display: block; }
-    .card p { font-size: 0.9rem; color: #475569; margin-bottom: 16px; }
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid var(--border); padding-top: 14px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-wa:hover { background: #15803d; }
-    .btn-site { background: #f1f5f9; color: var(--primary); border: 1px solid var(--border); }
-    .btn-site:hover { background: #e2e8f0; }
+    /* Hero Heading */
+    .hero {
+      max-width: 1040px;
+      margin: 22px auto 16px;
+      padding: 0 16px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
 
-    /* Empty State */
-    .empty-state { text-align: center; padding: 40px 20px; background: var(--card); border-radius: 12px; border: 1px dashed #cbd5e1; grid-column: 1 / -1; }
-    .empty-state p { color: var(--muted); margin-bottom: 14px; }
+    /* Grid */
+    .grid {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+
+    .card-media {
+      position: relative;
+      height: 215px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .loc-badge {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+    .cat-badge {
+      position: absolute;
+      bottom: 12px;
+      inset-inline-end: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.35);
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .card-desc {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-wa {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-site {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+    }
 
     /* Footer */
-    footer { margin-top: 50px; text-align: center; padding: 24px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
-    footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    .footer {
+      max-width: 1040px;
+      margin: 32px auto 0;
+      padding: 20px 16px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="brand">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-      <span>TiqaPro</span> Digital • المعقول
-    </div>
-    <div class="lang-switch">
-      <button class="lang-btn active" onclick="setLang('ar')">العربية</button>
-      <button class="lang-btn" onclick="setLang('fr')">Français</button>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <h1 id="hero-title">معلومات ودليل المغرب • المعقول</h1>
-    <div class="trust-bar">
-      <span class="trust-item">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span id="trust-1">مُؤرشف ومعتمد في Google Search</span>
-      </span>
-      <span class="trust-item">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span id="trust-2">تواصل مباشر 0% عمولة</span>
-      </span>
-      <span class="trust-item">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span id="trust-3">مؤسسات وحرفيون موثوقون</span>
-      </span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://tiqapro.com" target="_blank" rel="noopener" class="agency-pill">وكالة TiqaPro</a>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="ar" selected>العربية</option>
+        <option value="fr">Français</option>
+      </select>
+      <div class="brand-title">
+        <h1>معلومات ودليل المغرب • المعقول</h1>
+        <div class="globe-icon">🌐</div>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="filter-panel">
-      <div class="filter-group">
-        <span class="filter-label" id="lbl-city">تصفية حسب المدينة:</span>
-        <div class="pills" id="city-filters">
-          <button class="pill active" data-city="all">جميع المدن</button>
-          <button class="pill" data-city="أكادير">أكادير</button>
-          <button class="pill" data-city="أيت ملول">أيت ملول</button>
-          <button class="pill" data-city="تيزنيت">تيزنيت</button>
-          <button class="pill" data-city="أكلو">أكلو</button>
-        </div>
-      </div>
-
-      <div class="filter-group">
-        <span class="filter-label" id="lbl-cat">تصفية حسب التخصص:</span>
-        <div class="pills" id="cat-filters">
-          <button class="pill active" data-cat="all">جميع التخصصات</button>
-          <button class="pill" data-cat="أثاث ومفروشات">أثاث ومفروشات</button>
-          <button class="pill" data-cat="زرابي وصناعة تقليدية">زرابي وصناعة تقليدية</button>
-          <button class="pill" data-cat="فضة ومجوهرات تقليدية">فضة ومجوهرات تقليدية</button>
-          <button class="pill" data-cat="ملابس وأقمشة">ملابس وأقمشة</button>
-          <button class="pill" data-cat="جبس وديكور">جبس وديكور</button>
-          <button class="pill" data-cat="مقاهي ومطاعم">مقاهي ومطاعم</button>
-          <button class="pill" data-cat="خدمات وصيانة عامة">خدمات وصيانة عامة</button>
-          <button class="pill" data-cat="عقار وكراء سياحي">عقار وكراء سياحي</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-header">
-      <h2 id="sec-title">المؤسسات والحرفيون المعتمدون في الدليل</h2>
-      <span class="count-badge" id="results-count">3 مؤسسات معتمدة</span>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-item"><span class="trust-dot">✓</span> <span id="tGoogle">مُؤرشف ومعتمد في Google Search</span></span>
+      <span class="trust-item"><span class="trust-dot">✓</span> <span id="tDirect">تواصل مباشر 0% عمولة</span></span>
+      <span class="trust-item"><span class="trust-dot">✓</span> <span id="tVerified">مؤسسات وحرفيون موثوقون</span></span>
     </div>
+  </div>
 
-    <div class="grid" id="listings-grid"></div>
-  </main>
+  <div class="filter-wrap">
+    <div class="filter-box">
+      <input type="search" id="searchInput" class="filter-input" placeholder="ابحث بالاسم أو النشاط أو الحي..." />
+      <select id="cityFilter" class="filter-select">
+        <option value="all">جميع المدن</option>
+        <option value="أكادير">أكادير</option>
+        <option value="أيت ملول">أيت ملول</option>
+      </select>
+      <select id="catFilter" class="filter-select">
+        <option value="all">جميع التخصصات</option>
+        <option value="أثاث ومفروشات">أثاث ومفروشات</option>
+        <option value="زرابي وصناعة تقليدية">زرابي وصناعة تقليدية</option>
+        <option value="ملابس وأقمشة">ملابس وأقمشة</option>
+        <option value="جبس وديكور">جبس وديكور</option>
+      </select>
+    </div>
+  </div>
 
-  <footer>
-    <p><strong>TiqaPro Digital • المعقول ديجيتال</strong> — الدليل الرقمي المعتمد للمغرب</p>
-    <p style="margin-top: 6px;">
-      <a href="https://tiqapro.com">tiqapro.com</a> | +212 600 044 893 | contact@tiqapro.com
-    </p>
+  <section class="hero">
+    <h2 id="heroTitle">المؤسسات والحرفيون المعتمدون في الدليل</h2>
+    <p id="heroSub">تواصل مباشر مع أصحاب المشاريع الموثوقين بدون أي وسطاء.</p>
+  </section>
+
+  <main class="grid" id="cardsGrid"></main>
+
+  <footer class="footer">
+    <div><strong>TiqaPro Digital • المعقول ديجيتال</strong> — الدليل الرقمي المعتمد للمغرب</div>
+    <div style="margin-top:4px;">
+      <a href="https://tiqapro.com" target="_blank" rel="noopener">tiqapro.com</a> | +212 600 044 893
+    </div>
   </footer>
 
   <script>
-    // قاعدة بيانات الزبائن الفعليين المؤكدين فقط (وفق معايير TiqaPro)
-    const verifiedClients = [
+    const DIRECTORY_ITEMS = [
       {
-        name: "زربية حمزة • Hamza Tapis Agadir",
+        id: "arif",
+        nameAr: "أفرشة وأثاث عريف",
+        nameFr: "Ameublement & Literie Arif",
         city: "أكادير",
-        category: "زرابي وصناعة تقليدية",
-        desc: "صناعة تقليدية أمازيغية أصيلة 100% من الصوف الطبيعي الخالص — المركب الحرفي قصبة سوس، أكادير.",
-        whatsapp: "https://wa.me/212678416917",
-        website: "https://hamzatapisagadir.tiqapro.com"
+        locAr: "أكادير • بنسركاو",
+        locFr: "Agadir • Bensergao",
+        subAr: "حي بنسركاو، أكادير • GPS: 9CPH+WQ9",
+        subFr: "Quartier Bensergao, Agadir • GPS: 9CPH+WQ9",
+        cat: "أثاث ومفروشات",
+        catFr: "Ameublement & Literie",
+        descAr: "تفصيل وبيع أجود أنواع الأفرشة العصرية والصالونات المغربية بأثمنة مناسبة وجودة عالية.",
+        descFr: "Confection et vente de literie moderne et salons marocains de haute qualité à prix étudiés.",
+        img: "arif.jpeg",
+        fallbackImg: "logo.png",
+        phone: "212661000000",
+        siteUrl: "https://www.google.com/maps/search/?api=1&query=9CPH%2BWQ9%2C%20Agadir",
+        siteBtnAr: "الموقع GPS",
+        siteBtnFr: "Localisation GPS"
       },
       {
-        name: "دامو للجبس والديكور • Damobat",
+        id: "hamza",
+        nameAr: "زربية حمزة (Hamza Tapis Agadir)",
+        nameFr: "Hamza Tapis Agadir",
+        city: "أكادير",
+        locAr: "أكادير • قصبة سوس",
+        locFr: "Agadir • Kasbah Souss",
+        subAr: "قصبة سوس، أكادير • زرابي تقليدية ويدوية",
+        subFr: "Kasbah Souss, Agadir • Tapis berbères authentiques",
+        cat: "زرابي وصناعة تقليدية",
+        catFr: "Tapis & Artisanat",
+        descAr: "تشكيلة حصرية من الزرابي المغربية والأمازيغية الأصيلة المنسوجة يدوياً مع خدمة التوصيل.",
+        descFr: "Collection exclusive de tapis marocains et berbères tissés à la main avec livraison.",
+        img: "https://hamzatapisagadir.tiqapro.com/1.jpeg",
+        fallbackImg: "hamza.jpeg",
+        phone: "212678416917",
+        siteUrl: "https://hamzatapisagadir.tiqapro.com",
+        siteBtnAr: "الموقع الرسمي",
+        siteBtnFr: "Site Officiel"
+      },
+      {
+        id: "boudoir",
+        nameAr: "لو بودوار دو لانج (Le Boudoir du Linge)",
+        nameFr: "Le Boudoir du Linge • Concept Store",
+        city: "أكادير",
+        locAr: "أكادير • زنقة البرتقال",
+        locFr: "Agadir • Rue des Orangers",
+        subAr: "زنقة البرتقال، أكادير • Concept Store",
+        subFr: "Rue des Orangers, Agadir • Concept Store",
+        cat: "ملابس وأقمشة",
+        catFr: "Linge de Maison & Mode",
+        descAr: "أرقى مستلزمات المنزل والأغطية الفاخرة والأزياء الأنيقة والإكسسوارات بجودة ممتازة وخدمة راقية.",
+        descFr: "Linge de maison raffiné, prêt-à-porter élégant, accessoires et idées cadeaux à Agadir.",
+        img: "https://leboudoiredulinge.tiqapro.com/1.jpeg",
+        fallbackImg: "nadia.jpeg",
+        phone: "212661286322",
+        siteUrl: "https://leboudoiredulinge.tiqapro.com",
+        siteBtnAr: "الموقع الرسمي",
+        siteBtnFr: "Site Officiel"
+      },
+      {
+        id: "damobat",
+        nameAr: "دامو الجبس - أيت ملول (Damobat)",
+        nameFr: "Damobat • Maître Plâtrier Ait Melloul",
         city: "أيت ملول",
-        category: "جبس وديكور",
-        desc: "معلم جبس وديكور معتمد — تصميم وتنفيذ أسقف الجبس بالإنارة المخفية والنقش المغربي الأصيل بأيت ملول وأكادير.",
-        whatsapp: "https://wa.me/212661322477",
-        website: "https://damobat.tiqapro.com"
+        locAr: "أيت ملول • N10",
+        locFr: "Ait Melloul • Route N10",
+        subAr: "الطريق الوطنية N10، أيت ملول • GPS: 9G6W+H6F",
+        subFr: "Route Nationale N10, Ait Melloul • GPS: 9G6W+H6F",
+        cat: "جبس وديكور",
+        catFr: "Plâtre & Décoration",
+        descAr: "معلم جبس وديكور معتمد: أسقف عصرية بإنارة مخفية LED، نقش مغربي تقليدي، وأسقف مستعارة Dalles.",
+        descFr: "Maître plâtrier certifié : plafonds modernes LED, plâtre marocain sculpté et faux plafonds.",
+        img: "https://damobat.tiqapro.com/1.jpeg",
+        fallbackImg: "logo.png",
+        phone: "212661322477",
+        siteUrl: "https://damobat.tiqapro.com",
+        siteBtnAr: "الموقع الرسمي",
+        siteBtnFr: "Site Officiel"
       },
       {
-        name: "لو بودوار دو لانج • Le Boudoir du Linge",
-        city: "أكادير",
-        category: "ملابس وأقمشة",
-        desc: "متجر متخصص في أرقى أفرشة ولوازم البيت والأقمشة الفاخرة بأكادير مع طلب وتوصيل مباشر.",
-        whatsapp: "https://wa.me/212661286322",
-        website: "https://leboudoiredulinge.tiqapro.com"
+        id: "wassim",
+        nameAr: "أفرشة وسيم - أزرو أيت ملول",
+        nameFr: "Africhat Wassim • Azrou Ait Melloul",
+        city: "أيت ملول",
+        locAr: "أيت ملول • أزرو",
+        locFr: "Ait Melloul • Azrou",
+        subAr: "حي أزرو، أيت ملول • GPS: 30.3637, -9.4523",
+        subFr: "Quartier Azrou, Ait Melloul • GPS: 30.3637, -9.4523",
+        cat: "أثاث ومفروشات",
+        catFr: "Ameublement & Salons",
+        descAr: "تفصيل الصالونات المغربية العصرية والتقليدية، السدادر، الأسرة المبطنة (كابيتوني)، والستائر الراقية.",
+        descFr: "Confection de salons marocains modernes et traditionnels, lits capitonnés et rideaux sur mesure.",
+        img: "https://africhat-wassim.lma3qoul.workers.dev/1.jpeg",
+        fallbackImg: "wassim.jpeg",
+        phone: "212666348943",
+        siteUrl: "https://africhat-wassim.lma3qoul.workers.dev/",
+        siteBtnAr: "البطاقة الرقمية",
+        siteBtnFr: "Carte Digitale"
       }
     ];
 
-    let selectedCity = "all";
-    let selectedCat = "all";
+    let lang = "ar";
 
-    const grid = document.getElementById("listings-grid");
-    const countBadge = document.getElementById("results-count");
+    function renderCards() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const city = document.getElementById("cityFilter").value;
+      const cat = document.getElementById("catFilter").value;
 
-    function renderListings() {
-      const filtered = verifiedClients.filter(item => {
-        const matchCity = selectedCity === "all" || item.city === selectedCity;
-        const matchCat = selectedCat === "all" || item.category === selectedCat;
-        return matchCity && matchCat;
+      const filtered = DIRECTORY_ITEMS.filter(item => {
+        const matchCity = city === "all" || item.city === city;
+        const matchCat = cat === "all" || item.cat === cat;
+        const hay = `${item.nameAr} ${item.nameFr} ${item.subAr} ${item.descAr} ${item.cat}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCity && matchCat && matchQ;
       });
 
-      countBadge.textContent = filtered.length === 1 ? "مؤسسة واحدة معتمدة" : `${filtered.length} مؤسسات معتمدة`;
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = filtered.map(item => {
+        const name = lang === "ar" ? item.nameAr : item.nameFr;
+        const loc = lang === "ar" ? item.locAr : item.locFr;
+        const sub = lang === "ar" ? item.subAr : item.subFr;
+        const category = lang === "ar" ? item.cat : item.catFr;
+        const desc = lang === "ar" ? item.descAr : item.descFr;
+        const waLabel = lang === "ar" ? "واتساب مباشر" : "WhatsApp Direct";
+        const siteLabel = lang === "ar" ? item.siteBtnAr : item.siteBtnFr;
+        const waText = encodeURIComponent(
+          lang === "ar"
+            ? `السلام عليكم ${item.nameAr}، وجدت بطاقتكم في دليل المعقول (TiqaPro) وأود الاستفسار.`
+            : `Bonjour ${item.nameFr}, j'ai trouvé votre fiche sur l'annuaire TiqaPro.`
+        );
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <p>لا توجد مؤسسات مدرجة حالياً في هذا التصنيف (يُقتصر الدليل على المؤسسات والحرفيين المؤكدين رسمياً).</p>
-            <a href="https://tiqapro.com" class="btn btn-wa">أضف مؤسستك الموثقة إلى الدليل (150 DH مدى الحياة)</a>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="city-tag">${item.city}</span>
-              <span class="verified-tag">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                معتمد
-              </span>
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img src="${item.img}" alt="${name}" loading="lazy"
+                   onerror="if(this.src !== '${item.fallbackImg}' && !this.dataset.tried){this.dataset.tried='1';this.src='${item.fallbackImg}';}else{this.style.display='none';}" />
+              <span class="loc-badge">${loc}</span>
+              <span class="cat-badge">${category}</span>
             </div>
-            <h3>${item.name}</h3>
-            <span class="cat-tag">${item.category}</span>
-            <p>${item.desc}</p>
-          </div>
-          <div class="card-actions">
-            <a href="${item.whatsapp}" target="_blank" class="btn btn-wa">تواصل واتساب</a>
-            <a href="${item.website}" target="_blank" class="btn btn-site">زيارة الصفحة</a>
-          </div>
-        </article>
-      `).join("");
+            <div class="card-body">
+              <h3 class="card-title">${name}</h3>
+              <div class="card-sub">${sub}</div>
+              <p class="card-desc">${desc}</p>
+              <div class="card-actions">
+                <a href="https://wa.me/${item.phone}?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa">${waLabel}</a>
+                <a href="${item.siteUrl}" target="_blank" rel="noopener" class="btn btn-site">${siteLabel}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    document.querySelectorAll("#city-filters .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#city-filters .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedCity = btn.dataset.city;
-        renderListings();
-      });
+    document.getElementById("searchInput").addEventListener("input", renderCards);
+    document.getElementById("cityFilter").addEventListener("change", renderCards);
+    document.getElementById("catFilter").addEventListener("change", renderCards);
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      lang = e.target.value;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("tGoogle").textContent = lang === "ar"
+        ? "مُؤرشف ومعتمد في Google Search"
+        : "Indexé & Vérifié sur Google Search";
+      document.getElementById("tDirect").textContent = lang === "ar"
+        ? "تواصل مباشر 0% عمولة"
+        : "Contact direct 0% commission";
+      document.getElementById("tVerified").textContent = lang === "ar"
+        ? "مؤسسات وحرفيون موثوقون"
+        : "Entreprises & Artisans vérifiés";
+      document.getElementById("heroTitle").textContent = lang === "ar"
+        ? "المؤسسات والحرفيون المعتمدون في الدليل"
+        : "Entreprises & Artisans Certifiés de l'Annuaire";
+      document.getElementById("heroSub").textContent = lang === "ar"
+        ? "تواصل مباشر مع أصحاب المشاريع الموثوقين بدون أي وسطاء."
+        : "Contact direct avec des professionnels vérifiés, sans aucun intermédiaire.";
+      renderCards();
     });
 
-    document.querySelectorAll("#cat-filters .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#cat-filters .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedCat = btn.dataset.cat;
-        renderListings();
-      });
-    });
-
-    function setLang(lang) {
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-      event.target.classList.add("active");
-      if (lang === "fr") {
-        document.documentElement.dir = "ltr";
-        document.documentElement.lang = "fr";
-        document.getElementById("hero-title").textContent = "Annuaire Officiel du Maroc • Al Maâqoul";
-        document.getElementById("trust-1").textContent = "Indexé et vérifié sur Google Search";
-        document.getElementById("trust-2").textContent = "Contact direct 0% commission";
-        document.getElementById("trust-3").textContent = "Entreprises & Artisans vérifiés";
-        document.getElementById("lbl-city").textContent = "Filtrer par ville :";
-        document.getElementById("lbl-cat").textContent = "Filtrer par spécialité :";
-        document.getElementById("sec-title").textContent = "Entreprises et Artisans Vérifiés";
-      } else {
-        document.documentElement.dir = "rtl";
-        document.documentElement.lang = "ar";
-        document.getElementById("hero-title").textContent = "معلومات ودليل المغرب • المعقول";
-        document.getElementById("trust-1").textContent = "مُؤرشف ومعتمد في Google Search";
-        document.getElementById("trust-2").textContent = "تواصل مباشر 0% عمولة";
-        document.getElementById("trust-3").textContent = "مؤسسات وحرفيون موثوقون";
-        document.getElementById("lbl-city").textContent = "تصفية حسب المدينة:";
-        document.getElementById("lbl-cat").textContent = "تصفية حسب التخصص:";
-        document.getElementById("sec-title").textContent = "المؤسسات والحرفيون المعتمدون في الدليل";
-      }
-    }
-
-    renderListings();
+    renderCards();
   </script>
 </body>
 </html>
